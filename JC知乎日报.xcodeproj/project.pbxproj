@@ -1,0 +1,758 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		211475542CC6A6510004FDB7 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 211475532CC6A6510004FDB7 /* AppDelegate.m */; };
+		211475572CC6A6510004FDB7 /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 211475562CC6A6510004FDB7 /* SceneDelegate.m */; };
+		2114755A2CC6A6510004FDB7 /* ViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 211475592CC6A6510004FDB7 /* ViewController.m */; };
+		2114755D2CC6A6510004FDB7 /* Base in Resources */ = {isa = PBXBuildFile; fileRef = 2114755C2CC6A6510004FDB7 /* Base */; };
+		2114755F2CC6A6530004FDB7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2114755E2CC6A6530004FDB7 /* Assets.xcassets */; };
+		211475622CC6A6530004FDB7 /* Base in Resources */ = {isa = PBXBuildFile; fileRef = 211475612CC6A6530004FDB7 /* Base */; };
+		211475652CC6A6530004FDB7 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 211475642CC6A6530004FDB7 /* main.m */; };
+		2114756F2CC6A6530004FDB7 /* JC____Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2114756E2CC6A6530004FDB7 /* JC____Tests.m */; };
+		211475792CC6A6530004FDB7 /* JC____UITests.m in Sources */ = {isa = PBXBuildFile; fileRef = 211475782CC6A6530004FDB7 /* JC____UITests.m */; };
+		2114757B2CC6A6530004FDB7 /* JC____UITestsLaunchTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 2114757A2CC6A6530004FDB7 /* JC____UITestsLaunchTests.m */; };
+		2119205D2CC7340400ACB4AA /* NetworkManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 2119205C2CC7340400ACB4AA /* NetworkManager.m */; };
+		211920662CC7426400ACB4AA /* MainViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 211920652CC7426400ACB4AA /* MainViewController.m */; };
+		211920692CC74A7C00ACB4AA /* News.m in Sources */ = {isa = PBXBuildFile; fileRef = 211920682CC74A7C00ACB4AA /* News.m */; };
+		2119206C2CC74E0B00ACB4AA /* Story.m in Sources */ = {isa = PBXBuildFile; fileRef = 2119206B2CC74E0B00ACB4AA /* Story.m */; };
+		2119206F2CC7528B00ACB4AA /* TopStory.m in Sources */ = {isa = PBXBuildFile; fileRef = 2119206E2CC7528B00ACB4AA /* TopStory.m */; };
+		211920732CC7CC8D00ACB4AA /* ScrollTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 211920722CC7CC8D00ACB4AA /* ScrollTableViewCell.m */; };
+		211920762CC7D20500ACB4AA /* NewsTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 211920752CC7D20500ACB4AA /* NewsTableViewCell.m */; };
+		2119207C2CC7D7BD00ACB4AA /* TopDisplayView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2119207B2CC7D7BD00ACB4AA /* TopDisplayView.m */; };
+		211920802CC90F7600ACB4AA /* ScrollHeaderView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2119207F2CC90F7600ACB4AA /* ScrollHeaderView.m */; };
+		55F3E79834AA763EBF4C0BAF /* libPods-JC知乎日报.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A1A5042090EA74969DA56A35 /* libPods-JC知乎日报.a */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		2114756B2CC6A6530004FDB7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 211475472CC6A6510004FDB7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2114754E2CC6A6510004FDB7;
+			remoteInfo = "JC知乎日报";
+		};
+		211475752CC6A6530004FDB7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 211475472CC6A6510004FDB7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2114754E2CC6A6510004FDB7;
+			remoteInfo = "JC知乎日报";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		2114754F2CC6A6510004FDB7 /* JC知乎日报.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "JC知乎日报.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		211475522CC6A6510004FDB7 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+		211475532CC6A6510004FDB7 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+		211475552CC6A6510004FDB7 /* SceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneDelegate.h; sourceTree = "<group>"; };
+		211475562CC6A6510004FDB7 /* SceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SceneDelegate.m; sourceTree = "<group>"; };
+		211475582CC6A6510004FDB7 /* ViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ViewController.h; sourceTree = "<group>"; };
+		211475592CC6A6510004FDB7 /* ViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ViewController.m; sourceTree = "<group>"; };
+		2114755C2CC6A6510004FDB7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		2114755E2CC6A6530004FDB7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		211475612CC6A6530004FDB7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		211475632CC6A6530004FDB7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		211475642CC6A6530004FDB7 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		2114756A2CC6A6530004FDB7 /* JC知乎日报Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "JC知乎日报Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2114756E2CC6A6530004FDB7 /* JC____Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "JC____Tests.m"; sourceTree = "<group>"; };
+		211475742CC6A6530004FDB7 /* JC知乎日报UITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "JC知乎日报UITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		211475782CC6A6530004FDB7 /* JC____UITests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "JC____UITests.m"; sourceTree = "<group>"; };
+		2114757A2CC6A6530004FDB7 /* JC____UITestsLaunchTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "JC____UITestsLaunchTests.m"; sourceTree = "<group>"; };
+		2119205B2CC7340400ACB4AA /* NetworkManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NetworkManager.h; sourceTree = "<group>"; };
+		2119205C2CC7340400ACB4AA /* NetworkManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NetworkManager.m; sourceTree = "<group>"; };
+		211920642CC7426400ACB4AA /* MainViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MainViewController.h; sourceTree = "<group>"; };
+		211920652CC7426400ACB4AA /* MainViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MainViewController.m; sourceTree = "<group>"; };
+		211920672CC74A7C00ACB4AA /* News.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = News.h; sourceTree = "<group>"; };
+		211920682CC74A7C00ACB4AA /* News.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = News.m; sourceTree = "<group>"; };
+		2119206A2CC74E0B00ACB4AA /* Story.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Story.h; sourceTree = "<group>"; };
+		2119206B2CC74E0B00ACB4AA /* Story.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Story.m; sourceTree = "<group>"; };
+		2119206D2CC7528B00ACB4AA /* TopStory.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TopStory.h; sourceTree = "<group>"; };
+		2119206E2CC7528B00ACB4AA /* TopStory.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TopStory.m; sourceTree = "<group>"; };
+		211920712CC7CC8D00ACB4AA /* ScrollTableViewCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ScrollTableViewCell.h; sourceTree = "<group>"; };
+		211920722CC7CC8D00ACB4AA /* ScrollTableViewCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ScrollTableViewCell.m; sourceTree = "<group>"; };
+		211920742CC7D20500ACB4AA /* NewsTableViewCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NewsTableViewCell.h; sourceTree = "<group>"; };
+		211920752CC7D20500ACB4AA /* NewsTableViewCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NewsTableViewCell.m; sourceTree = "<group>"; };
+		2119207A2CC7D7BD00ACB4AA /* TopDisplayView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TopDisplayView.h; sourceTree = "<group>"; };
+		2119207B2CC7D7BD00ACB4AA /* TopDisplayView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TopDisplayView.m; sourceTree = "<group>"; };
+		2119207E2CC90F7600ACB4AA /* ScrollHeaderView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ScrollHeaderView.h; sourceTree = "<group>"; };
+		2119207F2CC90F7600ACB4AA /* ScrollHeaderView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ScrollHeaderView.m; sourceTree = "<group>"; };
+		A1A5042090EA74969DA56A35 /* libPods-JC知乎日报.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-JC知乎日报.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA92E14DBB6633778F65328C /* Pods-JC知乎日报.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JC知乎日报.release.xcconfig"; path = "Target Support Files/Pods-JC知乎日报/Pods-JC知乎日报.release.xcconfig"; sourceTree = "<group>"; };
+		E9FBB7AB73A6AF8A776A1CA5 /* Pods-JC知乎日报.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JC知乎日报.debug.xcconfig"; path = "Target Support Files/Pods-JC知乎日报/Pods-JC知乎日报.debug.xcconfig"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		2114754C2CC6A6510004FDB7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55F3E79834AA763EBF4C0BAF /* libPods-JC知乎日报.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		211475672CC6A6530004FDB7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		211475712CC6A6530004FDB7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		211475462CC6A6510004FDB7 = {
+			isa = PBXGroup;
+			children = (
+				211475512CC6A6510004FDB7 /* JC知乎日报 */,
+				2114756D2CC6A6530004FDB7 /* JC知乎日报Tests */,
+				211475772CC6A6530004FDB7 /* JC知乎日报UITests */,
+				211475502CC6A6510004FDB7 /* Products */,
+				8FFCE5FACA37BB6A5508D5A7 /* Pods */,
+				B94410CF6BAF3B113BE4904D /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		211475502CC6A6510004FDB7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2114754F2CC6A6510004FDB7 /* JC知乎日报.app */,
+				2114756A2CC6A6530004FDB7 /* JC知乎日报Tests.xctest */,
+				211475742CC6A6530004FDB7 /* JC知乎日报UITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		211475512CC6A6510004FDB7 /* JC知乎日报 */ = {
+			isa = PBXGroup;
+			children = (
+				211920702CC7CC6600ACB4AA /* Cell */,
+				211920602CC7401E00ACB4AA /* Controller */,
+				2119205F2CC7401800ACB4AA /* View */,
+				2119205E2CC7401000ACB4AA /* Model */,
+				211475522CC6A6510004FDB7 /* AppDelegate.h */,
+				211475532CC6A6510004FDB7 /* AppDelegate.m */,
+				211475552CC6A6510004FDB7 /* SceneDelegate.h */,
+				211475562CC6A6510004FDB7 /* SceneDelegate.m */,
+				211475582CC6A6510004FDB7 /* ViewController.h */,
+				211475592CC6A6510004FDB7 /* ViewController.m */,
+				2114755B2CC6A6510004FDB7 /* Main.storyboard */,
+				2114755E2CC6A6530004FDB7 /* Assets.xcassets */,
+				211475602CC6A6530004FDB7 /* LaunchScreen.storyboard */,
+				211475632CC6A6530004FDB7 /* Info.plist */,
+				211475642CC6A6530004FDB7 /* main.m */,
+			);
+			path = "JC知乎日报";
+			sourceTree = "<group>";
+		};
+		2114756D2CC6A6530004FDB7 /* JC知乎日报Tests */ = {
+			isa = PBXGroup;
+			children = (
+				2114756E2CC6A6530004FDB7 /* JC____Tests.m */,
+			);
+			path = "JC知乎日报Tests";
+			sourceTree = "<group>";
+		};
+		211475772CC6A6530004FDB7 /* JC知乎日报UITests */ = {
+			isa = PBXGroup;
+			children = (
+				211475782CC6A6530004FDB7 /* JC____UITests.m */,
+				2114757A2CC6A6530004FDB7 /* JC____UITestsLaunchTests.m */,
+			);
+			path = "JC知乎日报UITests";
+			sourceTree = "<group>";
+		};
+		2119205E2CC7401000ACB4AA /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				2119205B2CC7340400ACB4AA /* NetworkManager.h */,
+				2119205C2CC7340400ACB4AA /* NetworkManager.m */,
+				211920672CC74A7C00ACB4AA /* News.h */,
+				211920682CC74A7C00ACB4AA /* News.m */,
+				2119206A2CC74E0B00ACB4AA /* Story.h */,
+				2119206B2CC74E0B00ACB4AA /* Story.m */,
+				2119206D2CC7528B00ACB4AA /* TopStory.h */,
+				2119206E2CC7528B00ACB4AA /* TopStory.m */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		2119205F2CC7401800ACB4AA /* View */ = {
+			isa = PBXGroup;
+			children = (
+				2119207A2CC7D7BD00ACB4AA /* TopDisplayView.h */,
+				2119207B2CC7D7BD00ACB4AA /* TopDisplayView.m */,
+				2119207E2CC90F7600ACB4AA /* ScrollHeaderView.h */,
+				2119207F2CC90F7600ACB4AA /* ScrollHeaderView.m */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		211920602CC7401E00ACB4AA /* Controller */ = {
+			isa = PBXGroup;
+			children = (
+				211920642CC7426400ACB4AA /* MainViewController.h */,
+				211920652CC7426400ACB4AA /* MainViewController.m */,
+			);
+			path = Controller;
+			sourceTree = "<group>";
+		};
+		211920702CC7CC6600ACB4AA /* Cell */ = {
+			isa = PBXGroup;
+			children = (
+				211920712CC7CC8D00ACB4AA /* ScrollTableViewCell.h */,
+				211920722CC7CC8D00ACB4AA /* ScrollTableViewCell.m */,
+				211920742CC7D20500ACB4AA /* NewsTableViewCell.h */,
+				211920752CC7D20500ACB4AA /* NewsTableViewCell.m */,
+			);
+			path = Cell;
+			sourceTree = "<group>";
+		};
+		8FFCE5FACA37BB6A5508D5A7 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				E9FBB7AB73A6AF8A776A1CA5 /* Pods-JC知乎日报.debug.xcconfig */,
+				DA92E14DBB6633778F65328C /* Pods-JC知乎日报.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		B94410CF6BAF3B113BE4904D /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A1A5042090EA74969DA56A35 /* libPods-JC知乎日报.a */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2114754E2CC6A6510004FDB7 /* JC知乎日报 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2114757E2CC6A6530004FDB7 /* Build configuration list for PBXNativeTarget "JC知乎日报" */;
+			buildPhases = (
+				CC6D2D82CCD08B8D5454A4C7 /* [CP] Check Pods Manifest.lock */,
+				2114754B2CC6A6510004FDB7 /* Sources */,
+				2114754C2CC6A6510004FDB7 /* Frameworks */,
+				2114754D2CC6A6510004FDB7 /* Resources */,
+				541ABF59779D8EA536A45F93 /* [CP] Copy Pods Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "JC知乎日报";
+			productName = "JC知乎日报";
+			productReference = 2114754F2CC6A6510004FDB7 /* JC知乎日报.app */;
+			productType = "com.apple.product-type.application";
+		};
+		211475692CC6A6530004FDB7 /* JC知乎日报Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 211475812CC6A6530004FDB7 /* Build configuration list for PBXNativeTarget "JC知乎日报Tests" */;
+			buildPhases = (
+				211475662CC6A6530004FDB7 /* Sources */,
+				211475672CC6A6530004FDB7 /* Frameworks */,
+				211475682CC6A6530004FDB7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2114756C2CC6A6530004FDB7 /* PBXTargetDependency */,
+			);
+			name = "JC知乎日报Tests";
+			productName = "JC知乎日报Tests";
+			productReference = 2114756A2CC6A6530004FDB7 /* JC知乎日报Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		211475732CC6A6530004FDB7 /* JC知乎日报UITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 211475842CC6A6530004FDB7 /* Build configuration list for PBXNativeTarget "JC知乎日报UITests" */;
+			buildPhases = (
+				211475702CC6A6530004FDB7 /* Sources */,
+				211475712CC6A6530004FDB7 /* Frameworks */,
+				211475722CC6A6530004FDB7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				211475762CC6A6530004FDB7 /* PBXTargetDependency */,
+			);
+			name = "JC知乎日报UITests";
+			productName = "JC知乎日报UITests";
+			productReference = 211475742CC6A6530004FDB7 /* JC知乎日报UITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		211475472CC6A6510004FDB7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					2114754E2CC6A6510004FDB7 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+					211475692CC6A6530004FDB7 = {
+						CreatedOnToolsVersion = 15.4;
+						TestTargetID = 2114754E2CC6A6510004FDB7;
+					};
+					211475732CC6A6530004FDB7 = {
+						CreatedOnToolsVersion = 15.4;
+						TestTargetID = 2114754E2CC6A6510004FDB7;
+					};
+				};
+			};
+			buildConfigurationList = 2114754A2CC6A6510004FDB7 /* Build configuration list for PBXProject "JC知乎日报" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 211475462CC6A6510004FDB7;
+			productRefGroup = 211475502CC6A6510004FDB7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2114754E2CC6A6510004FDB7 /* JC知乎日报 */,
+				211475692CC6A6530004FDB7 /* JC知乎日报Tests */,
+				211475732CC6A6530004FDB7 /* JC知乎日报UITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2114754D2CC6A6510004FDB7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2114755F2CC6A6530004FDB7 /* Assets.xcassets in Resources */,
+				211475622CC6A6530004FDB7 /* Base in Resources */,
+				2114755D2CC6A6510004FDB7 /* Base in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		211475682CC6A6530004FDB7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		211475722CC6A6530004FDB7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		541ABF59779D8EA536A45F93 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-JC知乎日报/Pods-JC知乎日报-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-JC知乎日报/Pods-JC知乎日报-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-JC知乎日报/Pods-JC知乎日报-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		CC6D2D82CCD08B8D5454A4C7 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-JC知乎日报-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2114754B2CC6A6510004FDB7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				211920732CC7CC8D00ACB4AA /* ScrollTableViewCell.m in Sources */,
+				2114755A2CC6A6510004FDB7 /* ViewController.m in Sources */,
+				211920692CC74A7C00ACB4AA /* News.m in Sources */,
+				211920662CC7426400ACB4AA /* MainViewController.m in Sources */,
+				2119206C2CC74E0B00ACB4AA /* Story.m in Sources */,
+				211475542CC6A6510004FDB7 /* AppDelegate.m in Sources */,
+				211475652CC6A6530004FDB7 /* main.m in Sources */,
+				2119205D2CC7340400ACB4AA /* NetworkManager.m in Sources */,
+				211920762CC7D20500ACB4AA /* NewsTableViewCell.m in Sources */,
+				2119206F2CC7528B00ACB4AA /* TopStory.m in Sources */,
+				2119207C2CC7D7BD00ACB4AA /* TopDisplayView.m in Sources */,
+				211920802CC90F7600ACB4AA /* ScrollHeaderView.m in Sources */,
+				211475572CC6A6510004FDB7 /* SceneDelegate.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		211475662CC6A6530004FDB7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2114756F2CC6A6530004FDB7 /* JC____Tests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		211475702CC6A6530004FDB7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				211475792CC6A6530004FDB7 /* JC____UITests.m in Sources */,
+				2114757B2CC6A6530004FDB7 /* JC____UITestsLaunchTests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2114756C2CC6A6530004FDB7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2114754E2CC6A6510004FDB7 /* JC知乎日报 */;
+			targetProxy = 2114756B2CC6A6530004FDB7 /* PBXContainerItemProxy */;
+		};
+		211475762CC6A6530004FDB7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2114754E2CC6A6510004FDB7 /* JC知乎日报 */;
+			targetProxy = 211475752CC6A6530004FDB7 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		2114755B2CC6A6510004FDB7 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				2114755C2CC6A6510004FDB7 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		211475602CC6A6530004FDB7 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				211475612CC6A6530004FDB7 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		2114757C2CC6A6530004FDB7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		2114757D2CC6A6530004FDB7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		2114757F2CC6A6530004FDB7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E9FBB7AB73A6AF8A776A1CA5 /* Pods-JC知乎日报.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "JC知乎日报/Info.plist";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "JC.JC----";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		211475802CC6A6530004FDB7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = DA92E14DBB6633778F65328C /* Pods-JC知乎日报.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "JC知乎日报/Info.plist";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "JC.JC----";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		211475822CC6A6530004FDB7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "JC.JC----Tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JC知乎日报.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/JC知乎日报";
+			};
+			name = Debug;
+		};
+		211475832CC6A6530004FDB7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "JC.JC----Tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JC知乎日报.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/JC知乎日报";
+			};
+			name = Release;
+		};
+		211475852CC6A6530004FDB7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "JC.JC----UITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "JC知乎日报";
+			};
+			name = Debug;
+		};
+		211475862CC6A6530004FDB7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "JC.JC----UITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "JC知乎日报";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2114754A2CC6A6510004FDB7 /* Build configuration list for PBXProject "JC知乎日报" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2114757C2CC6A6530004FDB7 /* Debug */,
+				2114757D2CC6A6530004FDB7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2114757E2CC6A6530004FDB7 /* Build configuration list for PBXNativeTarget "JC知乎日报" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2114757F2CC6A6530004FDB7 /* Debug */,
+				211475802CC6A6530004FDB7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		211475812CC6A6530004FDB7 /* Build configuration list for PBXNativeTarget "JC知乎日报Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				211475822CC6A6530004FDB7 /* Debug */,
+				211475832CC6A6530004FDB7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		211475842CC6A6530004FDB7 /* Build configuration list for PBXNativeTarget "JC知乎日报UITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				211475852CC6A6530004FDB7 /* Debug */,
+				211475862CC6A6530004FDB7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 211475472CC6A6510004FDB7 /* Project object */;
+}
