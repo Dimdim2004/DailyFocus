@@ -52,7 +52,7 @@
    
     [self.pageControl mas_makeConstraints:^(MASConstraintMaker *make) {
         make.bottom.equalTo(self.scrollView).offset(-10);
-        make.right.equalTo(self.scrollView).offset(-20);
+        make.right.equalTo(self.scrollView).offset(-10);
         
     }];
 }

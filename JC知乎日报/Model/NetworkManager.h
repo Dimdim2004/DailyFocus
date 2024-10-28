@@ -6,13 +6,17 @@
 //
 
 #import "AFHTTPSessionManager.h"
-@class News;
+@class News,DetailNews,Story,extraInfo;
 NS_ASSUME_NONNULL_BEGIN
 
 @interface NetworkManager : AFHTTPSessionManager
 +(instancetype)sharedManager;
 
 - (void)fetchLatestNewsWithCompletion:(void (^)(News *response, NSError *error))completion;
+- (void)fetchNewsBeforeDate:(NSString *)date completion:(void (^)(News *response, NSError *error))completion;
+- (void)fetchNewsDetail:(NSString *)newsID completion:(void (^)(DetailNews *news, NSError *error))completion;
+- (void)fetchDataNews:(NSString *)data completion:(void (^)(NSArray<Story *> *news, NSError *error))completion;
+- (void)fetchNewsExtraInfo:(NSString *)ID completion:(void (^)(extraInfo *info, NSError *error))completion;
 @end
 
 NS_ASSUME_NONNULL_END

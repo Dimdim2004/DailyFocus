@@ -1,13 +1,13 @@
 //
-//  ScrollHeaderView.m
+//  SpecificView.m
 //  JC知乎日报
 //
 //  Created by wjc on 2024/10/23.
 //
 
-#import "ScrollHeaderView.h"
+#import "SpecificView.h"
 
-@implementation ScrollHeaderView
+@implementation SpecificView
 
 /*
 // Only override drawRect: if you perform custom drawing.

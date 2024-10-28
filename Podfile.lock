@@ -19,6 +19,9 @@ PODS:
   - FMDB/Core (2.7.12)
   - FMDB/standard (2.7.12):
     - FMDB/Core
+  - LookinServer (1.2.8):
+    - LookinServer/Core (= 1.2.8)
+  - LookinServer/Core (1.2.8)
   - Masonry (1.1.0)
   - SDWebImage (5.19.7):
     - SDWebImage/Core (= 5.19.7)
@@ -28,6 +31,7 @@ PODS:
 DEPENDENCIES:
   - AFNetworking (~> 4.0)
   - FMDB
+  - LookinServer
   - Masonry
   - SDWebImage (~> 5.0)
   - YYModel
@@ -36,6 +40,7 @@ SPEC REPOS:
   trunk:
     - AFNetworking
     - FMDB
+    - LookinServer
     - Masonry
     - SDWebImage
     - YYModel
@@ -43,10 +48,11 @@ SPEC REPOS:
 SPEC CHECKSUMS:
   AFNetworking: 3bd23d814e976cd148d7d44c3ab78017b744cd58
   FMDB: 728731dd336af3936ce00f91d9d8495f5718a0e6
+  LookinServer: 1b2b61c6402ae29fa22182d48f5cd067b4e99e80
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   SDWebImage: 8a6b7b160b4d710e2a22b6900e25301075c34cb3
   YYModel: 2a7fdd96aaa4b86a824e26d0c517de8928c04b30
 
-PODFILE CHECKSUM: a4aab92ef61462cafd4b9812360116e4a2c01529
+PODFILE CHECKSUM: 88fa7bc0b567ca252455ac48c9dbbfdd4da1d77a
 
 COCOAPODS: 1.15.2

@@ -7,7 +7,11 @@
 
 #import "NetworkManager.h"
 #import "YYModel.h"
+#import "DetailNews.h"
+#import "Story.h"
 #import "News.h"
+#import "extraInfo.h"
+
 @implementation NetworkManager
 
 +(instancetype)sharedManager {
@@ -67,4 +71,51 @@
     }];
 }
 
+- (void)fetchNewsDetail:(NSString *)newsID completion:(void (^)(DetailNews *news, NSError *error))completion {
+    NSString *urlString = [NSString stringWithFormat:@"https://news-at.zhihu.com/api/4/news/%@", newsID];
+    [self GET:urlString parameters:nil headers:nil progress:nil success:^(NSURLSessionDataTask * _Nonnull task, id  _Nullable responseObject) {
+        DetailNews *news = [DetailNews yy_modelWithJSON:responseObject];
+        if(completion) {
+            completion(news, nil);
+        }
+    } failure:^(NSURLSessionDataTask * _Nullable task, NSError * _Nonnull error) {
+        if (completion) {
+            completion(nil, error);
+        }
+    }];
+}
+- (void)fetchDataNews:(NSString *)data completion:(void (^)(NSArray<Story *> *news, NSError *error))completion {
+    NSString *urlString = [NSString stringWithFormat:@"https://news-at.zhihu.com/api/4/news/before/%@", data];
+    [self GET:urlString parameters:nil headers:nil progress:nil success:^(NSURLSessionDataTask * _Nonnull task, id  _Nullable responseObject) {
+        if(completion) {
+            NSArray *arr = responseObject[@"stories"];
+            NSMutableArray *stories = [NSMutableArray array];
+            for (NSDictionary *dict in arr) {
+                Story *story = [Story yy_modelWithDictionary:dict];
+                [stories addObject:story];
+            }
+            completion(stories,nil);
+        }
+    } failure:^(NSURLSessionDataTask * _Nullable task, NSError * _Nonnull error) {
+        if(completion) {
+            completion(nil,error);
+        }
+    }];
+    
+}
+
+- (void)fetchNewsExtraInfo:(NSString *)ID completion:(void (^)(extraInfo *info, NSError *error))completion {
+    NSString *urlString = [NSString stringWithFormat:@"https://news-at.zhihu.com/api/4/story-extra/%@", ID];
+    [self GET:urlString parameters:nil headers:nil progress:nil success:^(NSURLSessionDataTask * _Nonnull task, id  _Nullable responseObject) {
+        if(completion) {
+            extraInfo *info = [extraInfo yy_modelWithJSON:responseObject];
+            completion(info,nil);
+        }
+    } failure:^(NSURLSessionDataTask * _Nullable task, NSError * _Nonnull error) {
+        if(completion) {
+            completion(nil,error);
+        }
+    }];
+    
+}
 @end

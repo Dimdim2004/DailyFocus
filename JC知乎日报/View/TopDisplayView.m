@@ -41,14 +41,14 @@
         UIBlurEffect *blurEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleLight];
         UIVisualEffectView *blurEffectView = [[UIVisualEffectView alloc] initWithEffect:blurEffect];
         blurEffectView.frame = self.bounds;
-        
+        blurEffectView.alpha = 1.0;
         CAGradientLayer *gradientLayer = [CAGradientLayer layer];
         gradientLayer.frame = blurEffectView.bounds;
         
         gradientLayer.colors = @[(id)[UIColor colorWithWhite:1.0 alpha:0.0].CGColor,
-                                 (id)[UIColor colorWithWhite:1.0 alpha:0.7].CGColor,  // 半透明
+                                 (id)[UIColor colorWithWhite:1.0 alpha:0.8].CGColor,  // 半透明
                                  (id)[UIColor colorWithWhite:1.0 alpha:1.0].CGColor];
-        gradientLayer.startPoint = CGPointMake(0.5, 0.65);
+        gradientLayer.startPoint = CGPointMake(0.5, 0.5);
         gradientLayer.endPoint = CGPointMake(0.5, 1.0);
         blurEffectView.layer.mask = gradientLayer;
         
@@ -76,6 +76,7 @@
 }
 
 - (void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
-    NSLog(@"%@",self.newsID);
+    NSDictionary *info = @{@"newsID":self.newsID};
+    [[NSNotificationCenter defaultCenter] postNotificationName:@"detailInfo" object:nil userInfo:info];
 }
 @end

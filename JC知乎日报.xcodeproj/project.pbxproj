@@ -25,7 +25,20 @@
 		211920732CC7CC8D00ACB4AA /* ScrollTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 211920722CC7CC8D00ACB4AA /* ScrollTableViewCell.m */; };
 		211920762CC7D20500ACB4AA /* NewsTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 211920752CC7D20500ACB4AA /* NewsTableViewCell.m */; };
 		2119207C2CC7D7BD00ACB4AA /* TopDisplayView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2119207B2CC7D7BD00ACB4AA /* TopDisplayView.m */; };
-		211920802CC90F7600ACB4AA /* ScrollHeaderView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2119207F2CC90F7600ACB4AA /* ScrollHeaderView.m */; };
+		211920832CC928BC00ACB4AA /* SpecificView.m in Sources */ = {isa = PBXBuildFile; fileRef = 211920822CC928BC00ACB4AA /* SpecificView.m */; };
+		211920862CC9DE2C00ACB4AA /* DetailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 211920852CC9DE2C00ACB4AA /* DetailViewController.m */; };
+		211920892CC9F65200ACB4AA /* DetailNews.m in Sources */ = {isa = PBXBuildFile; fileRef = 211920882CC9F65200ACB4AA /* DetailNews.m */; };
+		2119208C2CC9FFDD00ACB4AA /* NavBarView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2119208B2CC9FFDC00ACB4AA /* NavBarView.m */; };
+		2119208F2CCB2AB900ACB4AA /* DataHeaderView.m in Sources */ = {isa = PBXBuildFile; fileRef = 2119208E2CCB2AB900ACB4AA /* DataHeaderView.m */; };
+		211920922CCDF11700ACB4AA /* extraInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = 211920912CCDF11700ACB4AA /* extraInfo.m */; };
+		211920982CCDF4E900ACB4AA /* BottomView.m in Sources */ = {isa = PBXBuildFile; fileRef = 211920972CCDF4E900ACB4AA /* BottomView.m */; };
+		2119209E2CCE893F00ACB4AA /* shoucang.png in Resources */ = {isa = PBXBuildFile; fileRef = 2119209A2CCE893D00ACB4AA /* shoucang.png */; };
+		2119209F2CCE893F00ACB4AA /* dianzan.png in Resources */ = {isa = PBXBuildFile; fileRef = 2119209B2CCE893E00ACB4AA /* dianzan.png */; };
+		211920A02CCE893F00ACB4AA /* dianzan-2.png in Resources */ = {isa = PBXBuildFile; fileRef = 2119209C2CCE893E00ACB4AA /* dianzan-2.png */; };
+		211920A12CCE893F00ACB4AA /* shoucang-2.png in Resources */ = {isa = PBXBuildFile; fileRef = 2119209D2CCE893F00ACB4AA /* shoucang-2.png */; };
+		211920A32CCE8B1400ACB4AA /* pinglun.png in Resources */ = {isa = PBXBuildFile; fileRef = 211920A22CCE8B1400ACB4AA /* pinglun.png */; };
+		211920A72CCF163400ACB4AA /* zuojiantou.png in Resources */ = {isa = PBXBuildFile; fileRef = 211920A62CCF163400ACB4AA /* zuojiantou.png */; };
+		211920AA2CCFB6AB00ACB4AA /* DisplayViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 211920A92CCFB6AA00ACB4AA /* DisplayViewController.m */; };
 		55F3E79834AA763EBF4C0BAF /* libPods-JC知乎日报.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A1A5042090EA74969DA56A35 /* libPods-JC知乎日报.a */; };
 /* End PBXBuildFile section */
 
@@ -80,8 +93,28 @@
 		211920752CC7D20500ACB4AA /* NewsTableViewCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NewsTableViewCell.m; sourceTree = "<group>"; };
 		2119207A2CC7D7BD00ACB4AA /* TopDisplayView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TopDisplayView.h; sourceTree = "<group>"; };
 		2119207B2CC7D7BD00ACB4AA /* TopDisplayView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TopDisplayView.m; sourceTree = "<group>"; };
-		2119207E2CC90F7600ACB4AA /* ScrollHeaderView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ScrollHeaderView.h; sourceTree = "<group>"; };
-		2119207F2CC90F7600ACB4AA /* ScrollHeaderView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ScrollHeaderView.m; sourceTree = "<group>"; };
+		211920812CC928BC00ACB4AA /* SpecificView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SpecificView.h; sourceTree = "<group>"; };
+		211920822CC928BC00ACB4AA /* SpecificView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SpecificView.m; sourceTree = "<group>"; };
+		211920842CC9DE2C00ACB4AA /* DetailViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DetailViewController.h; sourceTree = "<group>"; };
+		211920852CC9DE2C00ACB4AA /* DetailViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DetailViewController.m; sourceTree = "<group>"; };
+		211920872CC9F65200ACB4AA /* DetailNews.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DetailNews.h; sourceTree = "<group>"; };
+		211920882CC9F65200ACB4AA /* DetailNews.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DetailNews.m; sourceTree = "<group>"; };
+		2119208A2CC9FFDC00ACB4AA /* NavBarView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NavBarView.h; sourceTree = "<group>"; };
+		2119208B2CC9FFDC00ACB4AA /* NavBarView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NavBarView.m; sourceTree = "<group>"; };
+		2119208D2CCB2AB900ACB4AA /* DataHeaderView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DataHeaderView.h; sourceTree = "<group>"; };
+		2119208E2CCB2AB900ACB4AA /* DataHeaderView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DataHeaderView.m; sourceTree = "<group>"; };
+		211920902CCDF11700ACB4AA /* extraInfo.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = extraInfo.h; sourceTree = "<group>"; };
+		211920912CCDF11700ACB4AA /* extraInfo.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = extraInfo.m; sourceTree = "<group>"; };
+		211920962CCDF4E900ACB4AA /* BottomView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BottomView.h; sourceTree = "<group>"; };
+		211920972CCDF4E900ACB4AA /* BottomView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BottomView.m; sourceTree = "<group>"; };
+		2119209A2CCE893D00ACB4AA /* shoucang.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = shoucang.png; sourceTree = "<group>"; };
+		2119209B2CCE893E00ACB4AA /* dianzan.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = dianzan.png; sourceTree = "<group>"; };
+		2119209C2CCE893E00ACB4AA /* dianzan-2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "dianzan-2.png"; sourceTree = "<group>"; };
+		2119209D2CCE893F00ACB4AA /* shoucang-2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "shoucang-2.png"; sourceTree = "<group>"; };
+		211920A22CCE8B1400ACB4AA /* pinglun.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = pinglun.png; sourceTree = "<group>"; };
+		211920A62CCF163400ACB4AA /* zuojiantou.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = zuojiantou.png; path = ../../../../../Downloads/zuojiantou.png; sourceTree = "<group>"; };
+		211920A82CCFB6AA00ACB4AA /* DisplayViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DisplayViewController.h; sourceTree = "<group>"; };
+		211920A92CCFB6AA00ACB4AA /* DisplayViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DisplayViewController.m; sourceTree = "<group>"; };
 		A1A5042090EA74969DA56A35 /* libPods-JC知乎日报.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-JC知乎日报.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		DA92E14DBB6633778F65328C /* Pods-JC知乎日报.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JC知乎日报.release.xcconfig"; path = "Target Support Files/Pods-JC知乎日报/Pods-JC知乎日报.release.xcconfig"; sourceTree = "<group>"; };
 		E9FBB7AB73A6AF8A776A1CA5 /* Pods-JC知乎日报.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JC知乎日报.debug.xcconfig"; path = "Target Support Files/Pods-JC知乎日报/Pods-JC知乎日报.debug.xcconfig"; sourceTree = "<group>"; };
@@ -138,6 +171,7 @@
 		211475512CC6A6510004FDB7 /* JC知乎日报 */ = {
 			isa = PBXGroup;
 			children = (
+				211920992CCE88ED00ACB4AA /* icon */,
 				211920702CC7CC6600ACB4AA /* Cell */,
 				211920602CC7401E00ACB4AA /* Controller */,
 				2119205F2CC7401800ACB4AA /* View */,
@@ -185,6 +219,10 @@
 				2119206B2CC74E0B00ACB4AA /* Story.m */,
 				2119206D2CC7528B00ACB4AA /* TopStory.h */,
 				2119206E2CC7528B00ACB4AA /* TopStory.m */,
+				211920872CC9F65200ACB4AA /* DetailNews.h */,
+				211920882CC9F65200ACB4AA /* DetailNews.m */,
+				211920902CCDF11700ACB4AA /* extraInfo.h */,
+				211920912CCDF11700ACB4AA /* extraInfo.m */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -194,8 +232,14 @@
 			children = (
 				2119207A2CC7D7BD00ACB4AA /* TopDisplayView.h */,
 				2119207B2CC7D7BD00ACB4AA /* TopDisplayView.m */,
-				2119207E2CC90F7600ACB4AA /* ScrollHeaderView.h */,
-				2119207F2CC90F7600ACB4AA /* ScrollHeaderView.m */,
+				211920812CC928BC00ACB4AA /* SpecificView.h */,
+				211920822CC928BC00ACB4AA /* SpecificView.m */,
+				2119208A2CC9FFDC00ACB4AA /* NavBarView.h */,
+				2119208B2CC9FFDC00ACB4AA /* NavBarView.m */,
+				2119208D2CCB2AB900ACB4AA /* DataHeaderView.h */,
+				2119208E2CCB2AB900ACB4AA /* DataHeaderView.m */,
+				211920962CCDF4E900ACB4AA /* BottomView.h */,
+				211920972CCDF4E900ACB4AA /* BottomView.m */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -205,6 +249,10 @@
 			children = (
 				211920642CC7426400ACB4AA /* MainViewController.h */,
 				211920652CC7426400ACB4AA /* MainViewController.m */,
+				211920A82CCFB6AA00ACB4AA /* DisplayViewController.h */,
+				211920A92CCFB6AA00ACB4AA /* DisplayViewController.m */,
+				211920842CC9DE2C00ACB4AA /* DetailViewController.h */,
+				211920852CC9DE2C00ACB4AA /* DetailViewController.m */,
 			);
 			path = Controller;
 			sourceTree = "<group>";
@@ -218,6 +266,19 @@
 				211920752CC7D20500ACB4AA /* NewsTableViewCell.m */,
 			);
 			path = Cell;
+			sourceTree = "<group>";
+		};
+		211920992CCE88ED00ACB4AA /* icon */ = {
+			isa = PBXGroup;
+			children = (
+				211920A62CCF163400ACB4AA /* zuojiantou.png */,
+				211920A22CCE8B1400ACB4AA /* pinglun.png */,
+				2119209C2CCE893E00ACB4AA /* dianzan-2.png */,
+				2119209B2CCE893E00ACB4AA /* dianzan.png */,
+				2119209D2CCE893F00ACB4AA /* shoucang-2.png */,
+				2119209A2CCE893D00ACB4AA /* shoucang.png */,
+			);
+			path = icon;
 			sourceTree = "<group>";
 		};
 		8FFCE5FACA37BB6A5508D5A7 /* Pods */ = {
@@ -343,8 +404,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				2114755F2CC6A6530004FDB7 /* Assets.xcassets in Resources */,
+				211920A72CCF163400ACB4AA /* zuojiantou.png in Resources */,
 				211475622CC6A6530004FDB7 /* Base in Resources */,
+				211920A02CCE893F00ACB4AA /* dianzan-2.png in Resources */,
+				211920A32CCE8B1400ACB4AA /* pinglun.png in Resources */,
 				2114755D2CC6A6510004FDB7 /* Base in Resources */,
+				2119209F2CCE893F00ACB4AA /* dianzan.png in Resources */,
+				2119209E2CCE893F00ACB4AA /* shoucang.png in Resources */,
+				211920A12CCE893F00ACB4AA /* shoucang-2.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -414,15 +481,22 @@
 				211920732CC7CC8D00ACB4AA /* ScrollTableViewCell.m in Sources */,
 				2114755A2CC6A6510004FDB7 /* ViewController.m in Sources */,
 				211920692CC74A7C00ACB4AA /* News.m in Sources */,
+				211920982CCDF4E900ACB4AA /* BottomView.m in Sources */,
+				211920AA2CCFB6AB00ACB4AA /* DisplayViewController.m in Sources */,
 				211920662CC7426400ACB4AA /* MainViewController.m in Sources */,
 				2119206C2CC74E0B00ACB4AA /* Story.m in Sources */,
+				2119208F2CCB2AB900ACB4AA /* DataHeaderView.m in Sources */,
+				2119208C2CC9FFDD00ACB4AA /* NavBarView.m in Sources */,
+				211920862CC9DE2C00ACB4AA /* DetailViewController.m in Sources */,
+				211920922CCDF11700ACB4AA /* extraInfo.m in Sources */,
 				211475542CC6A6510004FDB7 /* AppDelegate.m in Sources */,
+				211920892CC9F65200ACB4AA /* DetailNews.m in Sources */,
 				211475652CC6A6530004FDB7 /* main.m in Sources */,
 				2119205D2CC7340400ACB4AA /* NetworkManager.m in Sources */,
+				211920832CC928BC00ACB4AA /* SpecificView.m in Sources */,
 				211920762CC7D20500ACB4AA /* NewsTableViewCell.m in Sources */,
 				2119206F2CC7528B00ACB4AA /* TopStory.m in Sources */,
 				2119207C2CC7D7BD00ACB4AA /* TopDisplayView.m in Sources */,
-				211920802CC90F7600ACB4AA /* ScrollHeaderView.m in Sources */,
 				211475572CC6A6510004FDB7 /* SceneDelegate.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
