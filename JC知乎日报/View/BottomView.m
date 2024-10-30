@@ -7,6 +7,7 @@
 
 #import "BottomView.h"
 #import "extraInfo.h"
+#import "BottomViewDelegate.h"
 
 #import "Masonry.h"
 @implementation BottomView
@@ -22,10 +23,12 @@
 -(void)setInfo:(extraInfo *)info {
     _info = info;
     [self.like setTitle:[NSString stringWithFormat:@"%ld",self.info.popularity] forState:UIControlStateNormal];
+    [self.like setSelected:self.info.isLiked];
+    [self.star setSelected:self.info.isFavorited];
 }
 
 -(void)setupView {
-    self.backgroundColor = [UIColor whiteColor];
+    self.backgroundColor = [UIColor colorWithRed:246.0 / 256.0 green:246.0 / 256.0 blue:246.0 / 256.0 alpha:1];
     
     self.stackView = [[UIStackView alloc] init];
     self.stackView.axis = UILayoutConstraintAxisHorizontal;
@@ -45,8 +48,8 @@
     [self.like setImage:[UIImage imageNamed:@"dianzan.png"] forState:UIControlStateSelected];
     
     [self.like setTitleColor:[UIColor blackColor] forState:UIControlStateNormal];
-    self.like.titleEdgeInsets = UIEdgeInsetsMake(-10, -10, 0, 0);
-    self.like.titleLabel.font = [UIFont systemFontOfSize:10];
+    self.like.titleEdgeInsets = UIEdgeInsetsMake(-12, -12, 0, 0);
+    self.like.titleLabel.font = [UIFont systemFontOfSize:12];
     [self.like setTitleColor:[UIColor grayColor] forState:UIControlStateNormal];
     [self.like addTarget:self action:@selector(clicklike:) forControlEvents:UIControlEventTouchUpInside];
     
@@ -71,11 +74,12 @@
 
 -(void)clickStar:(UIButton *)sender {
     sender.selected = !sender.selected;
-    
+    self.info.isFavorited = sender.selected;
 }
 
 -(void)clicklike:(UIButton *)sender {
     sender.selected = !sender.selected;
+    self.info.isLiked = sender.selected;
     if (sender.selected) {
         [self.like setTitle:[NSString stringWithFormat:@"%ld",self.info.popularity + 1] forState:UIControlStateNormal];
     } else {

@@ -6,6 +6,8 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "BottomViewDelegate.h"
+
 @class extraInfo;
 NS_ASSUME_NONNULL_BEGIN
 
@@ -16,6 +18,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property (strong, nonatomic) UIButton *star;
 @property (strong, nonatomic) UIStackView *stackView;
 @property (strong, nonatomic) extraInfo *info;
+@property (strong, nonatomic) NSMutableArray *isSelected;
+
+@property (nonatomic, weak) id<BottomViewDelegate> delegate;
 @end
 
 NS_ASSUME_NONNULL_END

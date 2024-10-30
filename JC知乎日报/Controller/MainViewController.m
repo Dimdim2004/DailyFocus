@@ -5,8 +5,12 @@
 //  Created by wjc on 2024/10/22.
 //
 
+#import "NSDate+Format.h"
+
 #import "MainViewController.h"
 #import "DetailViewController.h"
+#import "DisplayViewController.h"
+#import "TopStoryViewController.h"
 
 #import "Masonry.h"
 #import "NetworkManager.h"
@@ -29,13 +33,14 @@
 @property (nonatomic,strong) UITableView *tableView;
 @property (nonatomic,strong) NSMutableArray *data;
 @property (nonatomic,strong) NSMutableArray *rataData;
-@property (nonatomic, assign) CGFloat firstCellHeight;
 @property (nonatomic,strong) News *news;
 @property (nonatomic,assign) BOOL isLoad;
 @property (nonatomic, strong) NSString *currentDate;
 @property (nonatomic,strong) NavBarView *barView;
 @property (nonatomic, strong) UIActivityIndicatorView *loadingIndicator;
 @property (nonatomic, strong) dispatch_semaphore_t loadSemaphore;
+
+@property (nonatomic, strong) TopStoryViewController *topVC;
 
 @end
 
@@ -53,22 +58,18 @@
     [dateFormatter setDateFormat:@"yyyyMMdd"];
     self.currentDate = [dateFormatter stringFromDate:[NSDate date]];
     self.loadSemaphore = dispatch_semaphore_create(1);
-    self.firstCellHeight = 350;
 }
 
 - (void)viewWillAppear:(BOOL)animated {
-    [self.barView setHidden:NO];
+    [self.navigationController.navigationBar setHidden:NO];
     [super viewWillAppear:animated];
 }
 
 -(void)pushVc:(NSNotification *)notification {
     NSString *ID = notification.userInfo[@"newsID"];
     NSLog(@"%@",ID);
-    [self LoadDetailNews:ID];
+    [self LoadTopNews:self.data andID:ID];
 }
-
-
-
 
 
 -(void)setUpView {
@@ -102,27 +103,12 @@
 #pragma mark - 网络请求
 
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView {
-    // 获取滚动的偏移量
+    
     CGFloat offsetY = scrollView.contentOffset.y;
-    if (offsetY < 0) {
-        // 获取 indexPath 为 (0, 0) 的第一个 cell
-        NSIndexPath *firstIndexPath = [NSIndexPath indexPathForRow:0 inSection:0];
-        ScrollTableViewCell *firstCell = [self.tableView cellForRowAtIndexPath:firstIndexPath];
-        if (firstCell) {
-            self.firstCellHeight = 300 - offsetY;
-            [firstCell.scrollView mas_updateConstraints:^(MASConstraintMaker *make) {
-                make.height.equalTo(firstCell.contentView);
-            }];
-            [self.tableView reloadData];
-            [self.tableView endUpdates];
-            
-        }
-    }
     CGFloat contentHeight = scrollView.contentSize.height;
     CGFloat frameHeight = scrollView.frame.size.height;
         
         if (offsetY > contentHeight - frameHeight - 100) {
-            // 上滑到接近底部时，加载更多数据
             [self LoadNetworkData];
         }
 
@@ -137,7 +123,6 @@
     NSDate *current = [dateFormatter dateFromString:self.currentDate];
     NSDate *previousDate = [current dateByAddingTimeInterval:-86400];
     self.currentDate = [dateFormatter stringFromDate:previousDate];
-    NSLog(@"%@",self.currentDate);
     [[NetworkManager sharedManager] fetchDataNews:self.currentDate completion:^(NSArray<Story *> * _Nonnull news, NSError * _Nonnull error) {
             if (error) {
                 NSLog(@"无法加载更多数据: %@", error);
@@ -165,7 +150,23 @@
     }];
 }
 
--(void)LoadDetailNews:(NSString *)ID {
+-(void)LoadTopNews:(NSArray *)topStory andID:(NSString *)ID {
+    if (dispatch_semaphore_wait(self.loadSemaphore, DISPATCH_TIME_NOW) != 0) {
+            return;
+        }
+        [self.navigationController.navigationBar setHidden:YES];
+    if(self.topVC == nil) {
+        self.topVC = [[TopStoryViewController alloc] init];
+    }
+        
+    self.topVC.data = [NSMutableArray arrayWithArray:topStory];
+    self.topVC.ID = ID;
+    [self.navigationController pushViewController:self.topVC animated:YES];
+    
+    dispatch_semaphore_signal(self.loadSemaphore);
+}
+
+-(void)LoadDetailNews:(NSString *)ID andSection:(NSInteger)section andRow:(NSInteger)row{
     if (dispatch_semaphore_wait(self.loadSemaphore, DISPATCH_TIME_NOW) != 0){
         return;
     }
@@ -174,10 +175,12 @@
         if(error) {
             NSLog(@"detailNews error");
         } else {
-            DetailViewController *vc = [[DetailViewController alloc] init];
-            vc.detailNews = news;
+            DisplayViewController *vc = [[DisplayViewController alloc] init];
+            vc.data = self.data;
+            vc.section = section;
+            vc.index = row;
+            vc.date = [NSDate formattedDateStringWithyyyyMMdd:section];
             
-            [self.barView setHidden:YES];
             [self.navigationController pushViewController:vc animated:YES];
             dispatch_semaphore_signal(self.loadSemaphore);
         }
@@ -204,10 +207,10 @@
 }
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
     Story *story = self.rataData[indexPath.section - 1][indexPath.row];
-    NSString *ID = [NSString stringWithFormat:@"%ld", story.id];
-    NSLog(@"%@",ID);
+    
+    
     if(indexPath.section != 0) {
-        [self LoadDetailNews:ID];
+        [self LoadDetailNews:story.id andSection:indexPath.section - 1 andRow:indexPath.row];
     }
 }
 
@@ -247,12 +250,13 @@
 
 -(CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
     if(indexPath.section == 0) {
-        return self.firstCellHeight;
+        return 400;
     } else {
         return 100;
     }
    
         
 }
+
 
 @end

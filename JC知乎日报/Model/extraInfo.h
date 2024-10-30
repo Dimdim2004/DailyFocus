@@ -14,6 +14,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) NSInteger popularity;
 @property (nonatomic, assign) NSInteger shortComments;
 @property (nonatomic, assign) NSInteger comments;
+@property (nonatomic, assign) BOOL isLiked;
+@property (nonatomic, assign) BOOL isFavorited;
 @end
 
 NS_ASSUME_NONNULL_END

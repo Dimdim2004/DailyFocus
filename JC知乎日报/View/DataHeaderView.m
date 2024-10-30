@@ -7,6 +7,8 @@
 
 #import "DataHeaderView.h"
 #import "Masonry.h"
+#import "NSDate+Format.h"
+
 @implementation DataHeaderView
 
 
@@ -20,15 +22,9 @@
 
 - (void)setSection:(NSInteger)section {
     _section = section;
-    NSDate *currentDate = [NSDate date];
-    NSCalendar *calendar = [NSCalendar currentCalendar];
-    NSDateComponents *components = [[NSDateComponents alloc] init];
-    [components setDay:self.section * (-1)];
-    NSDate *newDate = [calendar dateByAddingComponents:components toDate:currentDate options:0];
-    NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
-    [dateFormatter setDateFormat:@"MM月dd日"];
+    NSString *formattedDate = [NSDate formattedDateStringWithDaysandMonths:self.section];
     
-    self.label.text = [dateFormatter stringFromDate:newDate];
+    self.label.text = formattedDate;
 }
 
 - (void)setUpView {

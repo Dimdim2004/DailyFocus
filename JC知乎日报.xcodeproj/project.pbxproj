@@ -39,6 +39,8 @@
 		211920A32CCE8B1400ACB4AA /* pinglun.png in Resources */ = {isa = PBXBuildFile; fileRef = 211920A22CCE8B1400ACB4AA /* pinglun.png */; };
 		211920A72CCF163400ACB4AA /* zuojiantou.png in Resources */ = {isa = PBXBuildFile; fileRef = 211920A62CCF163400ACB4AA /* zuojiantou.png */; };
 		211920AA2CCFB6AB00ACB4AA /* DisplayViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 211920A92CCFB6AA00ACB4AA /* DisplayViewController.m */; };
+		211920AD2CD1090800ACB4AA /* TopStoryViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 211920AC2CD1090800ACB4AA /* TopStoryViewController.m */; };
+		211920B42CD2516A00ACB4AA /* NSDate+Format.m in Sources */ = {isa = PBXBuildFile; fileRef = 211920B32CD2516A00ACB4AA /* NSDate+Format.m */; };
 		55F3E79834AA763EBF4C0BAF /* libPods-JC知乎日报.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A1A5042090EA74969DA56A35 /* libPods-JC知乎日报.a */; };
 /* End PBXBuildFile section */
 
@@ -115,6 +117,11 @@
 		211920A62CCF163400ACB4AA /* zuojiantou.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = zuojiantou.png; path = ../../../../../Downloads/zuojiantou.png; sourceTree = "<group>"; };
 		211920A82CCFB6AA00ACB4AA /* DisplayViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DisplayViewController.h; sourceTree = "<group>"; };
 		211920A92CCFB6AA00ACB4AA /* DisplayViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DisplayViewController.m; sourceTree = "<group>"; };
+		211920AB2CD1090800ACB4AA /* TopStoryViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TopStoryViewController.h; sourceTree = "<group>"; };
+		211920AC2CD1090800ACB4AA /* TopStoryViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TopStoryViewController.m; sourceTree = "<group>"; };
+		211920AF2CD1E70900ACB4AA /* BottomViewDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BottomViewDelegate.h; sourceTree = "<group>"; };
+		211920B22CD2516A00ACB4AA /* NSDate+Format.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSDate+Format.h"; sourceTree = "<group>"; };
+		211920B32CD2516A00ACB4AA /* NSDate+Format.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSDate+Format.m"; sourceTree = "<group>"; };
 		A1A5042090EA74969DA56A35 /* libPods-JC知乎日报.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-JC知乎日报.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		DA92E14DBB6633778F65328C /* Pods-JC知乎日报.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JC知乎日报.release.xcconfig"; path = "Target Support Files/Pods-JC知乎日报/Pods-JC知乎日报.release.xcconfig"; sourceTree = "<group>"; };
 		E9FBB7AB73A6AF8A776A1CA5 /* Pods-JC知乎日报.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JC知乎日报.debug.xcconfig"; path = "Target Support Files/Pods-JC知乎日报/Pods-JC知乎日报.debug.xcconfig"; sourceTree = "<group>"; };
@@ -171,6 +178,8 @@
 		211475512CC6A6510004FDB7 /* JC知乎日报 */ = {
 			isa = PBXGroup;
 			children = (
+				211920B02CD250A400ACB4AA /* 分类 */,
+				211920AE2CD1E6F100ACB4AA /* Delegate */,
 				211920992CCE88ED00ACB4AA /* icon */,
 				211920702CC7CC6600ACB4AA /* Cell */,
 				211920602CC7401E00ACB4AA /* Controller */,
@@ -249,6 +258,8 @@
 			children = (
 				211920642CC7426400ACB4AA /* MainViewController.h */,
 				211920652CC7426400ACB4AA /* MainViewController.m */,
+				211920AB2CD1090800ACB4AA /* TopStoryViewController.h */,
+				211920AC2CD1090800ACB4AA /* TopStoryViewController.m */,
 				211920A82CCFB6AA00ACB4AA /* DisplayViewController.h */,
 				211920A92CCFB6AA00ACB4AA /* DisplayViewController.m */,
 				211920842CC9DE2C00ACB4AA /* DetailViewController.h */,
@@ -279,6 +290,23 @@
 				2119209A2CCE893D00ACB4AA /* shoucang.png */,
 			);
 			path = icon;
+			sourceTree = "<group>";
+		};
+		211920AE2CD1E6F100ACB4AA /* Delegate */ = {
+			isa = PBXGroup;
+			children = (
+				211920AF2CD1E70900ACB4AA /* BottomViewDelegate.h */,
+			);
+			path = Delegate;
+			sourceTree = "<group>";
+		};
+		211920B02CD250A400ACB4AA /* 分类 */ = {
+			isa = PBXGroup;
+			children = (
+				211920B22CD2516A00ACB4AA /* NSDate+Format.h */,
+				211920B32CD2516A00ACB4AA /* NSDate+Format.m */,
+			);
+			path = "分类";
 			sourceTree = "<group>";
 		};
 		8FFCE5FACA37BB6A5508D5A7 /* Pods */ = {
@@ -478,6 +506,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				211920AD2CD1090800ACB4AA /* TopStoryViewController.m in Sources */,
 				211920732CC7CC8D00ACB4AA /* ScrollTableViewCell.m in Sources */,
 				2114755A2CC6A6510004FDB7 /* ViewController.m in Sources */,
 				211920692CC74A7C00ACB4AA /* News.m in Sources */,
@@ -486,6 +515,7 @@
 				211920662CC7426400ACB4AA /* MainViewController.m in Sources */,
 				2119206C2CC74E0B00ACB4AA /* Story.m in Sources */,
 				2119208F2CCB2AB900ACB4AA /* DataHeaderView.m in Sources */,
+				211920B42CD2516A00ACB4AA /* NSDate+Format.m in Sources */,
 				2119208C2CC9FFDD00ACB4AA /* NavBarView.m in Sources */,
 				211920862CC9DE2C00ACB4AA /* DetailViewController.m in Sources */,
 				211920922CCDF11700ACB4AA /* extraInfo.m in Sources */,

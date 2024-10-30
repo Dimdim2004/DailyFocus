@@ -20,6 +20,8 @@
 }
 
 -(void)setUpview {
+    self.backgroundColor = [UIColor colorWithRed:246 / 256.0  green:246 / 256.0  blue:246 / 256.0  alpha:1];
+    
     UILabel *title = [[UILabel alloc] init];
     title.text = @"知乎日报";
     title.font = [UIFont boldSystemFontOfSize:25];
