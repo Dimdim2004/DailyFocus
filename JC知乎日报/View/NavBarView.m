@@ -31,13 +31,14 @@
     line.backgroundColor = [UIColor lightGrayColor];
     [self addSubview:line];
     
-    UIImageView *imageView = [[UIImageView alloc] init];
-    imageView.image = [UIImage systemImageNamed:@"person.circle"];
-    imageView.clipsToBounds = YES;
-    imageView.layer.cornerRadius = 10;
-    [self addSubview:imageView];
+    self.btn = [UIButton buttonWithType:UIButtonTypeCustom];
+    [self.btn setImage:[UIImage systemImageNamed:@"person.circle"] forState:UIControlStateNormal];
+    self.btn.clipsToBounds = YES;
+    self.btn.layer.cornerRadius = 10;
+    self.btn.contentMode = UIViewContentModeScaleAspectFill;
+    [self addSubview:self.btn];
     
-    [imageView mas_makeConstraints:^(MASConstraintMaker *make) {
+    [self.btn mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(self).offset(10);
         make.centerY.equalTo(self).offset(-3);
         make.height.equalTo(@30);
@@ -45,8 +46,9 @@
     }];
     
     [line mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.left.equalTo(imageView.mas_right).offset(10);
-        make.centerY.equalTo(self).offset(-3);        make.height.equalTo(@30);
+        make.left.equalTo(self.btn.mas_right).offset(10);
+        make.centerY.equalTo(self).offset(-3);        
+        make.height.equalTo(@30);
         make.width.equalTo(@1);
     }];
     

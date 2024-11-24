@@ -10,7 +10,7 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface NavBarView : UIView
-
+@property (strong, nonatomic) UIButton *btn;
 @end
 
 NS_ASSUME_NONNULL_END

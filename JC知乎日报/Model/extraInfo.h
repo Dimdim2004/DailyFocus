@@ -9,11 +9,15 @@
 #import "YYModel.h"
 NS_ASSUME_NONNULL_BEGIN
 
-@interface extraInfo : NSObject<YYModel>
+@interface extraInfo : NSObject<YYModel,NSCopying>
+@property (nonatomic, copy) NSString *newsID;
+@property (nonatomic, copy) NSString *newsTopic;
+@property (nonatomic, copy) NSString *newsIamge;
 @property (nonatomic, assign) NSInteger longComments;
 @property (nonatomic, assign) NSInteger popularity;
 @property (nonatomic, assign) NSInteger shortComments;
 @property (nonatomic, assign) NSInteger comments;
+
 @property (nonatomic, assign) BOOL isLiked;
 @property (nonatomic, assign) BOOL isFavorited;
 @end

@@ -10,10 +10,11 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface DisplayViewController : UIViewController
-@property (strong, nonatomic) NSString* date;
 @property (assign, nonatomic) NSInteger section;
 @property (assign, nonatomic) NSInteger index;
 @property (strong, nonatomic) NSMutableArray *data;
+
+- (void)countTotal;
 @end
 
 NS_ASSUME_NONNULL_END

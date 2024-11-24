@@ -15,7 +15,10 @@
 
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    // Override point for customization after application launch.
+    NSUInteger memoryCapacity = 50 * 1024 * 1024; // 50 MB 内存缓存
+    NSUInteger diskCapacity = 200 * 1024 * 1024;  // 200 MB 磁盘缓存
+    NSURLCache *urlCache = [[NSURLCache alloc] initWithMemoryCapacity:memoryCapacity diskCapacity:diskCapacity diskPath:@"networkCache"];
+    [NSURLCache setSharedURLCache:urlCache];
     return YES;
 }
 

@@ -1,21 +1,19 @@
-//
-//  MainViewController.m
-//  JC知乎日报
-//
-//  Created by wjc on 2024/10/22.
-//
 
 #import "NSDate+Format.h"
+#import "FavouriteViewController.h"
 
 #import "MainViewController.h"
 #import "DetailViewController.h"
 #import "DisplayViewController.h"
 #import "TopStoryViewController.h"
+#import "StarViewController.h"
+#import "PresentController.h"
 
 #import "Masonry.h"
 #import "NetworkManager.h"
 #import "AFNetworking.h"
 
+#import "SlideModel.h"
 #import "News.h"
 #import "TopStory.h"
 #import "Story.h"
@@ -28,7 +26,7 @@
 #import "NewsTableViewCell.h"
 #import "ScrollTableViewCell.h"
 
-@interface MainViewController ()<UITableViewDelegate, UITableViewDataSource,UIScrollViewDelegate>
+@interface MainViewController ()<UITableViewDelegate, UITableViewDataSource,UIScrollViewDelegate,UIViewControllerTransitioningDelegate>
 @property (nonatomic,strong) UIScrollView *scrollView;
 @property (nonatomic,strong) UITableView *tableView;
 @property (nonatomic,strong) NSMutableArray *data;
@@ -41,6 +39,7 @@
 @property (nonatomic, strong) dispatch_semaphore_t loadSemaphore;
 
 @property (nonatomic, strong) TopStoryViewController *topVC;
+@property (nonatomic, strong) DisplayViewController *displayVC;
 
 @end
 
@@ -50,19 +49,35 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+    
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(pushVc:) name:@"detailInfo" object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(addStoryInfo:) name:@"storyInfo" object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(PushuToStarVC:) name:@"StarInfo" object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(pushStarVC) name:@"BackToStarInfo" object:nil];
     [self setUpView];
     [self setUpTabBar];
     [self fetchData];
+    
+    UIRefreshControl *refreshControl = [[UIRefreshControl alloc] init];
+    [refreshControl addTarget:self action:@selector(refreshData:) forControlEvents:UIControlEventValueChanged];
+    self.tableView.refreshControl = refreshControl;
+    
     NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
     [dateFormatter setDateFormat:@"yyyyMMdd"];
     self.currentDate = [dateFormatter stringFromDate:[NSDate date]];
     self.loadSemaphore = dispatch_semaphore_create(1);
 }
 
+
+
 - (void)viewWillAppear:(BOOL)animated {
     [self.navigationController.navigationBar setHidden:NO];
+    [self.barView setHidden:NO];
     [super viewWillAppear:animated];
+}
+
+-(void)addStoryInfo:(NSNotification *)notification {
+    [self LoadNetworkData];
 }
 
 -(void)pushVc:(NSNotification *)notification {
@@ -71,12 +86,30 @@
     [self LoadTopNews:self.data andID:ID];
 }
 
+-(void)PushuToStarVC:(NSNotification *)notification {
+    NSDictionary *info = notification.userInfo;
+    StarViewController *vc = [[StarViewController alloc] init];
+    vc.index = [info[@"index"] intValue];
+    vc.data = info[@"data"];
+    
+    [self.barView setHidden:YES];
+    [self.navigationController.navigationBar setHidden:YES];
+    [self.navigationController pushViewController:vc animated:YES];
+}
+
+- (void)pushStarVC {
+    FavouriteViewController *vc = [[FavouriteViewController alloc] init];
+    UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:vc];
+    nav.modalPresentationStyle = UIModalPresentationCustom;
+    nav.transitioningDelegate = self;
+    [self presentViewController:nav animated:YES completion:nil];
+}
+
 
 -(void)setUpView {
     self.tableView = [[UITableView alloc] initWithFrame:[UIScreen mainScreen].bounds style:UITableViewStyleGrouped];
     self.tableView.delegate = self;
     self.tableView.dataSource = self;
-
     self.tableView.sectionFooterHeight = 0;
     self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
     [self.tableView registerClass:[ScrollTableViewCell class] forCellReuseIdentifier:@"ScrollCell"];
@@ -89,8 +122,10 @@
     self.barView = [[NavBarView alloc] initWithFrame:self.navigationController.navigationBar.bounds];
     [self.navigationController.navigationBar addSubview:self.barView];
     
+    [self.barView.btn addTarget:self action:@selector(pushStarVC) forControlEvents:UIControlEventTouchUpInside];
+    
     self.loadingIndicator = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleMedium];
-       self.loadingIndicator.hidesWhenStopped = YES;
+    self.loadingIndicator.hidesWhenStopped = YES;
     [self.view addSubview:self.loadingIndicator];
     [self.loadingIndicator mas_makeConstraints:^(MASConstraintMaker *make) {
         make.height.equalTo(@30);
@@ -107,11 +142,11 @@
     CGFloat offsetY = scrollView.contentOffset.y;
     CGFloat contentHeight = scrollView.contentSize.height;
     CGFloat frameHeight = scrollView.frame.size.height;
-        
-        if (offsetY > contentHeight - frameHeight - 100) {
-            [self LoadNetworkData];
-        }
-
+    
+    if (offsetY > contentHeight - frameHeight - 100) {
+        [self LoadNetworkData];
+    }
+    
 }
 
 -(void)LoadNetworkData {
@@ -122,7 +157,7 @@
     [dateFormatter setDateFormat:@"yyyyMMdd"];
     NSDate *current = [dateFormatter dateFromString:self.currentDate];
     NSDate *previousDate = [current dateByAddingTimeInterval:-86400];
-    self.currentDate = [dateFormatter stringFromDate:previousDate];
+    
     [[NetworkManager sharedManager] fetchDataNews:self.currentDate completion:^(NSArray<Story *> * _Nonnull news, NSError * _Nonnull error) {
             if (error) {
                 NSLog(@"无法加载更多数据: %@", error);
@@ -130,6 +165,7 @@
             } else {
                 [self.rataData addObject:news];
                 [self.tableView reloadData];
+                self.currentDate = [dateFormatter stringFromDate:previousDate];
                 [self.loadingIndicator stopAnimating];
                 self.isLoad = NO;
             }
@@ -143,6 +179,10 @@
         } else {
             self.data = [NSMutableArray array];
             self.data = [NSMutableArray arrayWithArray:response.top_stories];
+            NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
+            [dateFormatter setDateFormat:@"yyyyMMdd"];
+            self.currentDate = [dateFormatter stringFromDate:[NSDate date]];
+
             self.rataData = [NSMutableArray array];
             [self.rataData addObject:response.stories];
             [self.tableView reloadData];
@@ -154,13 +194,15 @@
     if (dispatch_semaphore_wait(self.loadSemaphore, DISPATCH_TIME_NOW) != 0) {
             return;
         }
-        [self.navigationController.navigationBar setHidden:YES];
+    [self.navigationController.navigationBar setHidden:YES];
+    [self.barView setHidden:YES];
     if(self.topVC == nil) {
         self.topVC = [[TopStoryViewController alloc] init];
     }
         
     self.topVC.data = [NSMutableArray arrayWithArray:topStory];
     self.topVC.ID = ID;
+    [self.topVC setoffSet];
     [self.navigationController pushViewController:self.topVC animated:YES];
     
     dispatch_semaphore_signal(self.loadSemaphore);
@@ -170,22 +212,50 @@
     if (dispatch_semaphore_wait(self.loadSemaphore, DISPATCH_TIME_NOW) != 0){
         return;
     }
-    
+    [self.navigationController.navigationBar setHidden:YES];
+    [self.barView setHidden:YES];
     [[NetworkManager sharedManager] fetchNewsDetail:ID completion:^(DetailNews * _Nonnull news, NSError * _Nonnull error) {
         if(error) {
             NSLog(@"detailNews error");
         } else {
-            DisplayViewController *vc = [[DisplayViewController alloc] init];
-            vc.data = self.data;
-            vc.section = section;
-            vc.index = row;
-            vc.date = [NSDate formattedDateStringWithyyyyMMdd:section];
             
-            [self.navigationController pushViewController:vc animated:YES];
+            if (!self.displayVC){
+                self.displayVC = [[DisplayViewController alloc] init];
+            }
+            self.displayVC.data = [self.rataData mutableCopy];
+            self.displayVC.section = section;
+            self.displayVC.index = row;
+            [self.displayVC countTotal];
+            
+            
+            
+            
+            [self.navigationController pushViewController:self.displayVC animated:YES];
             dispatch_semaphore_signal(self.loadSemaphore);
         }
     }];
 }
+
+- (void)refreshData:(UIRefreshControl *)refreshControl {
+    [[NetworkManager sharedManager] fetchLatestNewsWithCompletion:^(News * _Nonnull response, NSError * _Nonnull error) {
+        if (error) {
+            NSLog(@"Error fetching latest news: %@", error);
+ 
+            [refreshControl endRefreshing];
+        } else {
+
+            self.data = [NSMutableArray arrayWithArray:response.top_stories];
+            self.rataData = [NSMutableArray array];
+            [self.rataData addObject:response.stories];
+
+            [self.tableView reloadData];
+            
+            // 结束刷新动画
+            [refreshControl endRefreshing];
+        }
+    }];
+}
+
 #pragma mark - tableView内容
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     if(indexPath.section == 0) {
@@ -202,9 +272,11 @@
     }
     return nil;
 }
+
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
     return self.rataData.count + 1;
 }
+
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
     Story *story = self.rataData[indexPath.section - 1][indexPath.row];
     
@@ -250,13 +322,27 @@
 
 -(CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
     if(indexPath.section == 0) {
-        return 400;
+        return 350;
     } else {
         return 100;
     }
-   
-        
 }
 
+#pragma mark - 自定义Model视图的协议方法
 
+- (UIPresentationController *)presentationControllerForPresentedViewController:(UIViewController *)presented presentingViewController:(UIViewController *)presenting sourceViewController:(UIViewController *)source {
+    return [[PresentController alloc] initWithPresentedViewController:presented presentingViewController:presenting];
+}
+
+-(id<UIViewControllerAnimatedTransitioning>)animationControllerForPresentedController:(UIViewController *)presented presentingController:(UIViewController *)presenting sourceController:(UIViewController *)source {
+    SlideModel *animation = [[SlideModel alloc] init];
+    animation.isPresentation = YES;
+    return animation;
+}
+
+-(id<UIViewControllerAnimatedTransitioning>)animationControllerForDismissedController:(UIViewController *)dismissed {
+    SlideModel *animation = [[SlideModel alloc] init];
+    animation.isPresentation = NO;
+    return animation;
+}
 @end

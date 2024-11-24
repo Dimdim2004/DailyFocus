@@ -10,6 +10,7 @@
 #import "BottomViewDelegate.h"
 
 #import "Masonry.h"
+#import "DBTool.h"
 @implementation BottomView
 - (instancetype)initWithFrame:(CGRect)frame
 {
@@ -22,9 +23,12 @@
 
 -(void)setInfo:(extraInfo *)info {
     _info = info;
-    [self.like setTitle:[NSString stringWithFormat:@"%ld",self.info.popularity] forState:UIControlStateNormal];
-    [self.like setSelected:self.info.isLiked];
-    [self.star setSelected:self.info.isFavorited];
+    NSLog(@"%ld",info.popularity);
+    [self.like setTitle:[NSString stringWithFormat:@"%ld",info.popularity] forState:UIControlStateNormal];
+    [self.like setSelected:info.isLiked];
+    [self.star setSelected:info.isFavorited];
+    [self.like setTitle:[NSString stringWithFormat:@"%ld",info.popularity + 1] forState:UIControlStateSelected];
+    [self.comment setTitle:[NSString stringWithFormat:@"%ld",info.comments] forState:UIControlStateNormal]  ;
 }
 
 -(void)setupView {
@@ -50,6 +54,7 @@
     [self.like setTitleColor:[UIColor blackColor] forState:UIControlStateNormal];
     self.like.titleEdgeInsets = UIEdgeInsetsMake(-12, -12, 0, 0);
     self.like.titleLabel.font = [UIFont systemFontOfSize:12];
+
     [self.like setTitleColor:[UIColor grayColor] forState:UIControlStateNormal];
     [self.like addTarget:self action:@selector(clicklike:) forControlEvents:UIControlEventTouchUpInside];
     
@@ -59,7 +64,10 @@
     [self.star addTarget:self action:@selector(clickStar:) forControlEvents:UIControlEventTouchUpInside];
     
     self.comment = [UIButton buttonWithType:UIButtonTypeCustom];
-    [self.comment setImage:[UIImage imageNamed:@"pinglun.png"] forState:UIControlStateNormal];
+    [self.comment setImage:[UIImage imageNamed:@"pinglun.jpg"] forState:UIControlStateNormal];
+    self.comment.titleEdgeInsets = UIEdgeInsetsMake(-15, 0, 0, 0);
+    self.comment.titleLabel.font = [UIFont systemFontOfSize:12];
+    [self.comment setTitleColor:[UIColor grayColor] forState:UIControlStateNormal];
     
     self.back = [UIButton buttonWithType:UIButtonTypeCustom];
     [self.back setImage:[UIImage imageNamed:@"zuojiantou.png"] forState:UIControlStateNormal];
@@ -75,16 +83,13 @@
 -(void)clickStar:(UIButton *)sender {
     sender.selected = !sender.selected;
     self.info.isFavorited = sender.selected;
+    [[DBTool sharedManager] insertInfo:self.info];
 }
 
 -(void)clicklike:(UIButton *)sender {
     sender.selected = !sender.selected;
     self.info.isLiked = sender.selected;
-    if (sender.selected) {
-        [self.like setTitle:[NSString stringWithFormat:@"%ld",self.info.popularity + 1] forState:UIControlStateNormal];
-    } else {
-        [self.like setTitle:[NSString stringWithFormat:@"%ld",self.info.popularity] forState:UIControlStateNormal];
-    }
+    [[DBTool sharedManager] insertInfo:self.info];
     
 }
 @end

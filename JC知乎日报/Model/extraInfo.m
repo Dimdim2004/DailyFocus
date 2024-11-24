@@ -15,4 +15,16 @@
     };
 }
 
+- (id)copyWithZone:(NSZone *)zone {
+    extraInfo *copy = [[[self class] allocWithZone:zone] init];
+    copy.newsID = [self.newsID copy];
+    copy.isLiked = self.isLiked;
+    copy.isFavorited = self.isFavorited;
+    copy.comments = self.comments;
+    copy.popularity = self.popularity;
+    copy.newsTopic = [self.newsTopic copy];
+    copy.newsIamge = [self.newsIamge copy];
+    return copy;
+}
+
 @end

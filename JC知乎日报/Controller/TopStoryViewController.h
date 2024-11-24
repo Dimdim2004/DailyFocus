@@ -12,6 +12,8 @@ NS_ASSUME_NONNULL_BEGIN
 @interface TopStoryViewController : UIViewController
 @property (strong, nonatomic) NSMutableArray<TopStory *> *data;
 @property (assign, nonatomic) NSString* ID;
+
+-(void)setoffSet;
 @end
 
 NS_ASSUME_NONNULL_END

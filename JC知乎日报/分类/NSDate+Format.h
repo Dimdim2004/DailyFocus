@@ -12,6 +12,8 @@ NS_ASSUME_NONNULL_BEGIN
 @interface NSDate (Format)
 + (NSString *)formattedDateStringWithDaysandMonths:(NSInteger)daysBefore;
 + (NSString *)formattedDateStringWithyyyyMMdd:(NSInteger)daysBefore;
++ (NSString *)formattedDateStringFromInterval:(NSTimeInterval)timestamp;
++ (NSString *)formattedDateStringWithyyyyMMdd:(NSInteger)daysBefore andDate:(NSString *)date;
 @end
 
 NS_ASSUME_NONNULL_END

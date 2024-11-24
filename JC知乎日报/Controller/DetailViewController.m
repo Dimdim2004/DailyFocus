@@ -14,8 +14,6 @@
 #import "BottomView.h"
 @interface DetailViewController ()
 
-
-
 @end
 
 @implementation DetailViewController
@@ -41,7 +39,7 @@
     [self.webView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(self.view);
         make.right.equalTo(self.view);
-        make.bottom.equalTo(self.view).offset(-120);
+        make.bottom.equalTo(self.view).offset(-85);
         make.top.equalTo(self.view);
     }];
 
