@@ -27,7 +27,6 @@
 - (void)createDB {
     NSString *docPath = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
     NSString *fileName = [docPath stringByAppendingPathComponent:@"newsInfo.db"];
-    NSLog(@"%@",docPath);
     self.db = [FMDatabase databaseWithPath:fileName];
     BOOL isSuccess = [self.db open];
     if (!isSuccess) {
@@ -80,8 +79,6 @@
         info.isFavorited = [result boolForColumn:@"isFavorited"];
         info.newsTopic = [result stringForColumn:@"newsTopic"];
         info.newsIamge = [result stringForColumn:@"newsIamge"];
-    } else {
-        NSLog(@"未找到新闻 ID 为 %@ 的记录", newsID);
     }
     [self.db close];
     return info;

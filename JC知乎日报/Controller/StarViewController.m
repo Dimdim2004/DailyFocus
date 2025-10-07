@@ -33,6 +33,12 @@
     [self scrollViewDidScroll:self.scrollView];
 }
 
+- (void)viewWillAppear:(BOOL)animated {
+    [self.navigationController.navigationBar setHidden:YES];
+    [super viewWillAppear:animated];
+
+}
+
 -(void)setupView {
     self.view.backgroundColor = [UIColor whiteColor];
     

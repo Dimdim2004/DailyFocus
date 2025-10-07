@@ -18,6 +18,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (strong, nonatomic) UIButton *likeButton;
 @property (strong, nonatomic) UITextView *replyTextView;
 @property (nonatomic, assign) BOOL isExpanded;
+@property (nonatomic, assign) BOOL isLike;
 
 + (CGFloat)heightForComment:(LongComment *)comment;
 @end

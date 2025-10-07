@@ -18,6 +18,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) NSInteger likes;
 @property (nonatomic, assign) NSTimeInterval time;
 @property (nonatomic, strong) ReplyTo *replyTo;
+@property (nonatomic, assign) BOOL isLike;
 
 @property (nonatomic, assign) BOOL isExpanded;
 @end

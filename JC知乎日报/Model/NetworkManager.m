@@ -22,7 +22,6 @@
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         sharedManager = [NetworkManager manager];
-        
         sharedManager.requestSerializer = [AFJSONRequestSerializer serializer];
         sharedManager.requestSerializer.timeoutInterval = 30;
         sharedManager.requestSerializer.cachePolicy = NSURLRequestUseProtocolCachePolicy; // 默认缓存策略
@@ -284,7 +283,7 @@
         // 缓存新数据
         NSData *data = [NSJSONSerialization dataWithJSONObject:responseObject options:0 error:nil];
         NSCachedURLResponse *newCache = [[NSCachedURLResponse alloc] initWithResponse:task.response data:data userInfo:nil storagePolicy:NSURLCacheStorageAllowed];
-        [[NSURLCache sharedURLCache] storeCachedResponse:newCache forRequest:request];
+         [[NSURLCache sharedURLCache] storeCachedResponse:newCache forRequest:request];
         
         if (completion) {
             completion(comments, nil);

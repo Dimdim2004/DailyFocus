@@ -6,11 +6,15 @@
 //
 
 #import <Foundation/Foundation.h>
-
-NS_ASSUME_NONNULL_BEGIN
+@class Story;
 
 @interface NewsDataManager : NSObject
 
-@end
+@property (nonatomic, strong, readonly) NSArray<NSArray<Story *> *> *allNews;
 
-NS_ASSUME_NONNULL_END
++ (instancetype)sharedManager;
+- (void)addNews:(NSArray<Story *> *)news;
+- (void)clearNews;
+- (NSString *)fetchDate;
+
+@end

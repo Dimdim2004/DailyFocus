@@ -35,18 +35,6 @@
     return formattedDate;
 }
 
-+ (NSString *)formattedDateStringWithyyyyMMdd:(NSInteger)daysBefore andDate:(NSString *)date {
-    NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
-    [formatter setDateFormat:@"yyyyMMdd"];
-    NSDate *originalDate = [formatter dateFromString:date];
-    NSCalendar *calendar = [NSCalendar currentCalendar];
-    NSDateComponents *components = [[NSDateComponents alloc] init];
-    [components setDay:daysBefore * (-1)];
-    NSDate *newDate = [calendar dateByAddingComponents:components toDate:originalDate options:0];
-    NSString *formattedDate = [formatter stringFromDate:newDate];
-    
-    return formattedDate;
-}
 
 + (NSString *)formattedDateStringFromInterval:(NSTimeInterval)timestamp {
     NSDate *date = [NSDate dateWithTimeIntervalSince1970:timestamp];

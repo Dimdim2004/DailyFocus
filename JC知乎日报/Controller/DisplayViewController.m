@@ -5,6 +5,7 @@
 #import "Story.h"
 #import "DetailNews.h"
 #import "NetworkManager.h"
+#import "NewsDataManager.h"
 #import "extraInfo.h"
 #import "BottomView.h"
 
@@ -14,7 +15,6 @@
 #import "DBTool.h"
 
 @interface DisplayViewController () <UIScrollViewDelegate>
-@property (strong, nonatomic) NSString* date;
 
 @property (strong, nonatomic) UIScrollView *scrollView;
 @property (strong, nonatomic) NSMutableDictionary<NSIndexPath *, DetailViewController *> *loadedDetailViews;
@@ -29,9 +29,11 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     [self setupView];
-    self.date = [NSDate formattedDateStringWithyyyyMMdd:self.data.count];
     self.extraInfoCache = [NSMutableDictionary dictionary];
     self.loadedDetailViews = [NSMutableDictionary dictionary];
+    [self loadCurrentPage];
+    
+    
 }
 
 - (void)viewWillAppear:(BOOL)animated {
@@ -41,13 +43,13 @@
 
 - (void)countTotal {
     self.total = 0;
-    for (NSArray *sectionArray in self.data) {
+    for (NSArray *sectionArray in [NewsDataManager sharedManager].allNews) {
         self.total += sectionArray.count;
     }
     
     self.currentPage = 0;
     for(int i = 0; i < self.section; i++) {
-        self.currentPage += [self.data[i] count];
+        self.currentPage += [[NewsDataManager sharedManager].allNews[i] count];
     }
     self.currentPage += self.index;
     [self loadStoryAtIndex:self.currentPage];
@@ -84,7 +86,7 @@
     NSInteger currentIndex = self.currentPage;
     NSInteger sectionIndex = 0;
 
-    for (NSArray *sectionArray in self.data) {
+    for (NSArray *sectionArray in [NewsDataManager sharedManager].allNews) {
         if (currentIndex < sectionArray.count) {
             break;
         } else {
@@ -92,7 +94,7 @@
             sectionIndex++;
         }
     }
-    Story *currentStory = self.data[sectionIndex][currentIndex];
+    Story *currentStory = [NewsDataManager sharedManager].allNews[sectionIndex][currentIndex];
     
     extraInfo* info = self.extraInfoCache[currentStory.id];
     
@@ -109,7 +111,7 @@
     NSInteger currentIndex = index;
     NSInteger sectionIndex = 0;
         
-    for (NSArray *sectionArray in self.data) {
+    for (NSArray *sectionArray in [NewsDataManager sharedManager].allNews) {
         if (currentIndex < sectionArray.count) {
             break;
         } else {
@@ -118,13 +120,13 @@
         }
     }
         
-    if (sectionIndex >= self.data.count) {
+    if (sectionIndex >= [NewsDataManager sharedManager].allNews.count) {
         [self requestMoreDataAndRetryWithIndex:index];
         return;
     }
     
     NSIndexPath *indexPath = [NSIndexPath indexPathForRow:currentIndex inSection:sectionIndex];
-    Story *story = self.data[sectionIndex][currentIndex];
+    Story *story = [NewsDataManager sharedManager].allNews[sectionIndex][currentIndex];
     if (!self.loadedDetailViews[indexPath]) {
         
         DetailViewController *detailVC = [[DetailViewController alloc] init];
@@ -179,10 +181,10 @@
 }
 
 - (void)requestMoreDataAndRetryWithIndex:(NSInteger)index {
-    self.date = [NSDate formattedDateStringWithyyyyMMdd:1 andDate:self.date];
-    [[NetworkManager sharedManager] fetchDataNews:self.date completion:^(NSArray<Story *> *news, NSError *error) {
+    NSString *date = [[NewsDataManager sharedManager] fetchDate];
+    [[NetworkManager sharedManager] fetchDataNews:date completion:^(NSArray<Story *> *news, NSError *error) {
         if (!error && news.count > 0) {
-            [self.data addObject:news];
+            [[NewsDataManager sharedManager] addNews:news];
             [self loadStoryAtIndex:index];
         } else {
             NSLog(@"Error fetching more stories: %@", error);
@@ -190,7 +192,9 @@
     }];
 }
 
-- (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
+
+
+- (void)scrollViewDidScroll:(UIScrollView *)scrollView {
     CGFloat pageWidth = scrollView.frame.size.width;
     NSInteger newPage = (scrollView.contentOffset.x + pageWidth * 0.5) / pageWidth;
     
@@ -199,7 +203,7 @@
     if (newPage != self.currentPage) {
         self.currentPage = newPage;
         [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(loadCurrentPage) object:nil];
-        [self performSelector:@selector(loadCurrentPage) withObject:nil afterDelay:0.5];
+        [self performSelector:@selector(loadCurrentPage) withObject:nil];
     }
     
     
@@ -209,8 +213,8 @@
     }
 }
 
-
 - (void)popVC {
+
     [self.navigationController popToRootViewControllerAnimated:YES];
 }
 
@@ -222,7 +226,33 @@
     }
 
     [self loadStoryAtIndex:self.currentPage + 1];
+    [self loadStoryAtIndex:self.currentPage + 2];
 
 }
+
+#pragma mark - Index Conversion Helpers
+- (NSIndexPath *)indexPathForFlatIndex:(NSInteger)flatIndex {
+    NSInteger section = 0;
+    NSInteger row = flatIndex;
+    for (NSArray *sectionArray in [NewsDataManager sharedManager].allNews) {
+        if (row < sectionArray.count) {
+            return [NSIndexPath indexPathForRow:row inSection:section + 1];
+        } else {
+            row -= sectionArray.count;
+            section++;
+        }
+    }
+    return nil;
+}
+
+- (NSInteger)flatIndexForIndexPath:(NSIndexPath *)indexPath {
+    NSInteger flatIndex = 0;
+    for (NSInteger i = 0; i < indexPath.section; i++) {
+        flatIndex += [NewsDataManager sharedManager].allNews[i].count;
+    }
+    flatIndex += indexPath.row;
+    return flatIndex;
+}
+
 
 @end

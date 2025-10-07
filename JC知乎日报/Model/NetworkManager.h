@@ -10,6 +10,7 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface NetworkManager : AFHTTPSessionManager
+@property (nonatomic, strong) NSString *str;
 +(instancetype)sharedManager;
 
 - (void)fetchLatestNewsWithCompletion:(void (^)(News *response, NSError *error))completion;

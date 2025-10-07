@@ -17,6 +17,7 @@
 }
 
 - (BOOL)modelCustomTransformFromDictionary:(NSDictionary *)dic {
+    self.isLike = NO;
     self.isExpanded = NO;
     return YES;
 }

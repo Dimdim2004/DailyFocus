@@ -13,7 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 + (NSString *)formattedDateStringWithDaysandMonths:(NSInteger)daysBefore;
 + (NSString *)formattedDateStringWithyyyyMMdd:(NSInteger)daysBefore;
 + (NSString *)formattedDateStringFromInterval:(NSTimeInterval)timestamp;
-+ (NSString *)formattedDateStringWithyyyyMMdd:(NSInteger)daysBefore andDate:(NSString *)date;
++ (NSString *)formattedDateStringWithyyyyMMdd:(NSInteger)daysBefore;
 @end
 
 NS_ASSUME_NONNULL_END

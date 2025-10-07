@@ -42,10 +42,8 @@
     self.replyTextView.textContainer.lineBreakMode = NSLineBreakByTruncatingTail;
     self.replyTextView.textContainer.maximumNumberOfLines = 0;
     self.replyTextView.scrollEnabled = NO;
+    self.replyTextView.delegate = self;
     [self.contentView addSubview:self.replyTextView];
-    
-    UITapGestureRecognizer *tapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(toggleExpandCollapse)];
-    [self.replyTextView addGestureRecognizer:tapGesture];
 
     self.dateLabel = [[UILabel alloc] init];
     self.dateLabel.font = [UIFont systemFontOfSize:12];
@@ -61,7 +59,8 @@
 }
 
 - (void)clickBtn:(UIButton *)sender {
-    sender.selected = !sender.selected;
+    self.isLike = !self.isLike;
+    sender.selected = self.isLike;
 }
 
 - (void)setComment:(ShortComment *)comment {
@@ -74,7 +73,8 @@
     [self.likeButton setTitle:[NSString stringWithFormat:@"%ld", comment.likes + 1] forState:UIControlStateSelected];
     self.dateLabel.text = [NSDate formattedDateStringFromInterval:comment.time];
     self.isExpanded = comment.isExpanded;
-
+    self.likeButton.selected = comment.isLike;
+    self.isLike = comment.isLike;
     self.replyTextView.hidden = NO;
     if (comment.replyTo) {
         NSString *replyText = [NSString stringWithFormat:@"// %@：%@", comment.replyTo.author, comment.replyTo.content];
@@ -89,49 +89,75 @@
     self.replyTextView.hidden = NO;
     self.replyTextView.text = text;
 
-    CGSize size = [self.replyTextView sizeThatFits:CGSizeMake(317, CGFLOAT_MAX)];
+    CGSize size = [self.replyTextView sizeThatFits:CGSizeMake(310, CGFLOAT_MAX)];
     CGFloat lineCount = floor(size.height / self.replyTextView.font.lineHeight);
+    
+    NSMutableAttributedString *attributedText;
     if (lineCount > 3 && !self.isExpanded) {
         NSString *truncatedText = [text substringToIndex:[self truncatedTextIndexForText:text]];
-        NSMutableAttributedString *expandableText = [[NSMutableAttributedString alloc] initWithString:[NSString stringWithFormat:@"%@...展开", truncatedText]];
-        [expandableText addAttribute:NSForegroundColorAttributeName value:[UIColor grayColor] range:NSMakeRange(0, truncatedText.length)];
-        [expandableText addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:14] range:NSMakeRange(0, truncatedText.length)];
-        [expandableText addAttribute:NSForegroundColorAttributeName value:[UIColor blueColor] range:NSMakeRange(truncatedText.length, 5)];
-        [expandableText addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:14] range:NSMakeRange(truncatedText.length, 5)];
-        self.replyTextView.attributedText = expandableText;
+        attributedText = [[NSMutableAttributedString alloc] initWithString:[NSString stringWithFormat:@"%@...展开", truncatedText]];
+        [attributedText addAttribute:NSForegroundColorAttributeName value:[UIColor grayColor] range:NSMakeRange(0, truncatedText.length)];
+        [attributedText addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:14] range:NSMakeRange(0, truncatedText.length)];
+        
+        NSString *expandText = @"...展开";
+        [attributedText addAttribute:NSForegroundColorAttributeName value:[UIColor blueColor] range:NSMakeRange(truncatedText.length, expandText.length)];
+        [attributedText addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:14] range:NSMakeRange(truncatedText.length, expandText.length)];
+
+        NSURL *expandURL = [NSURL URLWithString:@"expand"];
+        [attributedText addAttribute:NSLinkAttributeName value:expandURL range:NSMakeRange(truncatedText.length, expandText.length)];
+        self.replyTextView.attributedText = attributedText;
     } else if (lineCount > 3 && self.isExpanded) {
-        NSMutableAttributedString *fullTextWithCollapse = [[NSMutableAttributedString alloc] initWithString:[NSString stringWithFormat:@"%@ 收起", text]];
-        [fullTextWithCollapse addAttribute:NSForegroundColorAttributeName value:[UIColor grayColor] range:NSMakeRange(0, fullTextWithCollapse.length)];
-        [fullTextWithCollapse addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:14] range:NSMakeRange(0, fullTextWithCollapse.length)];
-        [fullTextWithCollapse addAttribute:NSForegroundColorAttributeName value:[UIColor blueColor] range:NSMakeRange(fullTextWithCollapse.length - 2, 2)];
-        [fullTextWithCollapse addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:14] range:NSMakeRange(fullTextWithCollapse.length - 2, 2)];
-        self.replyTextView.attributedText = fullTextWithCollapse;
+        attributedText = [[NSMutableAttributedString alloc] initWithString:[NSString stringWithFormat:@"%@ 收起", text]];
+        [attributedText addAttribute:NSForegroundColorAttributeName value:[UIColor grayColor] range:NSMakeRange(0, attributedText.length - 2)];
+        [attributedText addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:14] range:NSMakeRange(0, attributedText.length - 2)];
+
+        [attributedText addAttribute:NSForegroundColorAttributeName value:[UIColor blueColor] range:NSMakeRange(attributedText.length - 2, 2)];
+        [attributedText addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:14] range:NSMakeRange(attributedText.length - 2, 2)];
+        
+
+        NSURL *collapseURL = [NSURL URLWithString:@"collapse"];
+        [attributedText addAttribute:NSLinkAttributeName value:collapseURL range:NSMakeRange(attributedText.length - 2, 2)];
+        self.replyTextView.attributedText = attributedText;
+    } else {
+        self.replyTextView.text = text;
     }
+
+    
     [self.replyTextView sizeToFit];
 }
 
+#pragma mark - UITextView delegate method
+// 响应链接点击事件
+- (BOOL)textView:(UITextView *)textView shouldInteractWithURL:(NSURL *)URL inRange:(NSRange)characterRange {
+    if ([URL.absoluteString isEqualToString:@"expand"]) {
+        // 触发展开
+        [self toggleExpandCollapse];
+        return NO;  // 防止默认的URL行为
+    } else if ([URL.absoluteString isEqualToString:@"collapse"]) {
+        // 触发收起
+        [self toggleExpandCollapse];
+        return NO;  // 防止默认的URL行为
+    }
+    return YES;
+}
 - (NSUInteger)truncatedTextIndexForText:(NSString *)text {
-    UIFont *font = self.replyTextView.font ?: [UIFont systemFontOfSize:14];
+    // 获取字体和最大高度
+    UIFont *font = self.replyTextView.font?: [UIFont systemFontOfSize:14];
     CGFloat maxHeight = font.lineHeight * 3;
-
-    // 容纳 "...展开" 的宽度预估（根据字体和文字大小）
+    
+    // 容纳 "...展开" 的宽度预估
     NSString *expandSuffix = @"...展开";
-    CGSize expandSize = [expandSuffix boundingRectWithSize:CGSizeMake(CGFLOAT_MAX, CGFLOAT_MAX)
-                                                   options:NSStringDrawingUsesLineFragmentOrigin
-                                                attributes:@{NSFontAttributeName: font}
-                                                   context:nil].size;
-    CGFloat reservedWidth = expandSize.width;
-
+    
     NSString *substring = text;
     for (NSInteger i = text.length - 1; i >= 0; i--) {
         substring = [text substringToIndex:i];
-
-        // 计算剩余文字的显示大小
-        CGSize substringSize = [substring boundingRectWithSize:CGSizeMake(317 - reservedWidth, CGFLOAT_MAX)
-                                                       options:NSStringDrawingUsesLineFragmentOrigin
-                                                    attributes:@{NSFontAttributeName: font}
-                                                       context:nil].size;
-
+        // 当前子串后加上 "...展开"
+        NSString *truncatedText = [substring stringByAppendingString:expandSuffix];
+        // 计算剩余文字的显示大小（包括...展开）
+        CGSize substringSize = [truncatedText boundingRectWithSize:CGSizeMake(310, CGFLOAT_MAX)
+                                                          options:NSStringDrawingUsesLineFragmentOrigin
+                                                       attributes:@{NSFontAttributeName: font}
+                                                          context:nil].size;
         // 如果高度小于等于最大高度，返回当前索引
         if (substringSize.height <= maxHeight) {
             return i;
@@ -142,8 +168,10 @@
 
 
 - (void)toggleExpandCollapse {
-    NSDictionary *info = @{@"cell":self,@"commentID":@(self.comment.commentId)};
-    [[NSNotificationCenter defaultCenter] postNotificationName:@"cellChange" object:nil userInfo:info];
+   
+        NSDictionary *info = @{@"cell":self,@"commentID":@(self.comment.commentId),@"isLike":@(self.isLike)};
+        [[NSNotificationCenter defaultCenter] postNotificationName:@"cellChange" object:nil userInfo:info];
+    
 }
 
 - (void)setupConstraints {
@@ -154,9 +182,9 @@
     }];
     
     [self.usernameLabel mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.top.equalTo(self.contentView).offset(10);
+        make.centerY.equalTo(self.avatar);
+        make.height.equalTo(@30);
         make.left.equalTo(self.avatar.mas_right).offset(10);
-        make.right.lessThanOrEqualTo(self.likeButton.mas_left).offset(-10);
     }];
 
     [self.likeButton mas_makeConstraints:^(MASConstraintMaker *make) {
@@ -180,7 +208,8 @@
     }];
     
     [self.dateLabel mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.top.equalTo(self.replyTextView.mas_bottom);
+        make.bottom.equalTo(self.contentView).offset(-3);
+        make.height.equalTo(@20);
         make.left.equalTo(self.contentView).offset(10);
     }];
 }
@@ -190,7 +219,7 @@
     UIFont *usernameFont = [UIFont boldSystemFontOfSize:18];
     UIFont *commentFont = [UIFont systemFontOfSize:16];
 
-    CGSize maxTextWidth = CGSizeMake(323, CGFLOAT_MAX);
+    CGSize maxTextWidth = CGSizeMake(310, CGFLOAT_MAX);
 
     CGRect usernameRect = [comment.author boundingRectWithSize:maxTextWidth
                                                        options:NSStringDrawingUsesLineFragmentOrigin

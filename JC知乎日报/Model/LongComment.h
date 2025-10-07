@@ -19,6 +19,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) NSTimeInterval time;
 @property (nonatomic, strong) ReplyTo *replyTo;
 @property (nonatomic, assign) BOOL isExpanded;
+@property (nonatomic, assign) BOOL isLike;
+
 @end
 
 NS_ASSUME_NONNULL_END

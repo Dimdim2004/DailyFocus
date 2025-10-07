@@ -91,14 +91,14 @@
     return sections;
 }
 
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    if (section == 0 && self.longComments.count > 0) {
-        return self.longComments.count;
-    } else if ((section == 1 || (section == 0 && self.longComments.count == 0)) && self.shortComments.count > 0) {
-        return self.shortComments.count;
+    - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+        if (section == 0 && self.longComments.count > 0) {
+            return self.longComments.count;
+        } else if ((section == 1 || (section == 0 && self.longComments.count == 0)) && self.shortComments.count > 0) {
+            return self.shortComments.count;
+        }
+        return 0;
     }
-    return 0;
-}
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     NSString *title;
@@ -139,11 +139,12 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0 && self.longComments.count > 0) {
-        LongCommentTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"LongCommentCell" forIndexPath:indexPath];
+        LongCommentTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"LongCommentCell" forIndexPath:indexPath];    cell.selectionStyle = UITableViewCellSelectionStyleNone;
         cell.comment = self.longComments[indexPath.row];
         return cell;
     } else if ((indexPath.section == 1 || (indexPath.section == 0 && self.longComments.count == 0)) && self.shortComments.count > 0) {
         CommentTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"CommentCell" forIndexPath:indexPath];
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
         cell.comment = self.shortComments[indexPath.row];
         return cell;
     }
@@ -154,8 +155,9 @@
     CommentTableViewCell* cell = notification.userInfo[@"cell"];
     NSIndexPath *indexPath = [self.tableView indexPathForCell:cell];
     NSNumber *commentID = notification.userInfo[@"commentID"];
-    ShortComment *commment = self.shortComments[indexPath.row];
+    ShortComment *commment =  self.shortComments[indexPath.row];
     commment.isExpanded = !commment.isExpanded;
+    commment.isLike = [notification.userInfo[@"isLike"] boolValue];
     [self.tableView beginUpdates];
     if (commentID) {
            [self.heightCache removeObjectForKey:commentID];
@@ -169,6 +171,7 @@
     NSNumber *commentID = notification.userInfo[@"commentID"];
     NSIndexPath *indexPath = [self.tableView indexPathForCell:cell];
     LongComment *commment = self.longComments[indexPath.row];
+    commment.isLike = [notification.userInfo[@"isLike"] boolValue];
     commment.isExpanded = !commment.isExpanded;
     [self.tableView beginUpdates];
     if (commentID) {

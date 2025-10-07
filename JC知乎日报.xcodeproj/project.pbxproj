@@ -47,6 +47,7 @@
 		211920C72CD9C96E00ACB4AA /* LongCommentTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 211920C62CD9C96E00ACB4AA /* LongCommentTableViewCell.m */; };
 		211920C92CDDD4E000ACB4AA /* dianzan-4.png in Resources */ = {isa = PBXBuildFile; fileRef = 211920C82CDDD4E000ACB4AA /* dianzan-4.png */; };
 		211920CB2CDDD4E600ACB4AA /* dianzan-3.png in Resources */ = {isa = PBXBuildFile; fileRef = 211920CA2CDDD4E600ACB4AA /* dianzan-3.png */; };
+		21605A042E6D5E6200E9C68F /* NewsDataManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 21605A032E6D5E6200E9C68F /* NewsDataManager.m */; };
 		2196D0282CEA3C2700F89310 /* SlideModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 2196D0272CEA3C2700F89310 /* SlideModel.m */; };
 		2196D02B2CEA3C8700F89310 /* PresentController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2196D02A2CEA3C8700F89310 /* PresentController.m */; };
 		2196D02D2CEC29A300F89310 /* pinglun.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 2196D02C2CEC29A300F89310 /* pinglun.jpg */; };
@@ -146,6 +147,8 @@
 		211920C62CD9C96E00ACB4AA /* LongCommentTableViewCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LongCommentTableViewCell.m; sourceTree = "<group>"; };
 		211920C82CDDD4E000ACB4AA /* dianzan-4.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "dianzan-4.png"; sourceTree = "<group>"; };
 		211920CA2CDDD4E600ACB4AA /* dianzan-3.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "dianzan-3.png"; sourceTree = "<group>"; };
+		21605A022E6D5E6200E9C68F /* NewsDataManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NewsDataManager.h; sourceTree = "<group>"; };
+		21605A032E6D5E6200E9C68F /* NewsDataManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NewsDataManager.m; sourceTree = "<group>"; };
 		2196D0262CEA3C2700F89310 /* SlideModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SlideModel.h; sourceTree = "<group>"; };
 		2196D0272CEA3C2700F89310 /* SlideModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SlideModel.m; sourceTree = "<group>"; };
 		2196D0292CEA3C8700F89310 /* PresentController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PresentController.h; sourceTree = "<group>"; };
@@ -257,6 +260,8 @@
 		2119205E2CC7401000ACB4AA /* Model */ = {
 			isa = PBXGroup;
 			children = (
+				21605A022E6D5E6200E9C68F /* NewsDataManager.h */,
+				21605A032E6D5E6200E9C68F /* NewsDataManager.m */,
 				2119205B2CC7340400ACB4AA /* NetworkManager.h */,
 				2119205C2CC7340400ACB4AA /* NetworkManager.m */,
 				2119206D2CC7528B00ACB4AA /* TopStory.h */,
@@ -569,6 +574,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				21605A042E6D5E6200E9C68F /* NewsDataManager.m in Sources */,
 				211920AD2CD1090800ACB4AA /* TopStoryViewController.m in Sources */,
 				211920732CC7CC8D00ACB4AA /* ScrollTableViewCell.m in Sources */,
 				2114755A2CC6A6510004FDB7 /* ViewController.m in Sources */,

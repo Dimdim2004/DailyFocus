@@ -11,6 +11,7 @@
 
 #import "Masonry.h"
 #import "NetworkManager.h"
+#import "NewsDataManager.h"
 #import "AFNetworking.h"
 
 #import "SlideModel.h"
@@ -26,14 +27,15 @@
 #import "NewsTableViewCell.h"
 #import "ScrollTableViewCell.h"
 
+
+
 @interface MainViewController ()<UITableViewDelegate, UITableViewDataSource,UIScrollViewDelegate,UIViewControllerTransitioningDelegate>
 @property (nonatomic,strong) UIScrollView *scrollView;
 @property (nonatomic,strong) UITableView *tableView;
 @property (nonatomic,strong) NSMutableArray *data;
-@property (nonatomic,strong) NSMutableArray *rataData;
+
 @property (nonatomic,strong) News *news;
 @property (nonatomic,assign) BOOL isLoad;
-@property (nonatomic, strong) NSString *currentDate;
 @property (nonatomic,strong) NavBarView *barView;
 @property (nonatomic, strong) UIActivityIndicatorView *loadingIndicator;
 @property (nonatomic, strong) dispatch_semaphore_t loadSemaphore;
@@ -47,13 +49,15 @@
 
 #pragma mark -  网络请求
 
+
+
 - (void)viewDidLoad {
     [super viewDidLoad];
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(pushVc:) name:@"detailInfo" object:nil];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(addStoryInfo:) name:@"storyInfo" object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(PushuToStarVC:) name:@"StarInfo" object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(pushStarVC) name:@"BackToStarInfo" object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(handleNewsUpdate) name:@"NewsDataDidUpdate" object:nil];
     [self setUpView];
     [self setUpTabBar];
     [self fetchData];
@@ -62,12 +66,16 @@
     [refreshControl addTarget:self action:@selector(refreshData:) forControlEvents:UIControlEventValueChanged];
     self.tableView.refreshControl = refreshControl;
     
-    NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
-    [dateFormatter setDateFormat:@"yyyyMMdd"];
-    self.currentDate = [dateFormatter stringFromDate:[NSDate date]];
     self.loadSemaphore = dispatch_semaphore_create(1);
 }
+- (void)handleNewsUpdate {
+    [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(reloadTableView) object:nil];
+    [self performSelector:@selector(reloadTableView) withObject:nil afterDelay:0.2];
+}
 
+- (void)reloadTableView {
+    [self.tableView reloadData];
+}
 
 
 - (void)viewWillAppear:(BOOL)animated {
@@ -76,13 +84,11 @@
     [super viewWillAppear:animated];
 }
 
--(void)addStoryInfo:(NSNotification *)notification {
-    [self LoadNetworkData];
-}
+
 
 -(void)pushVc:(NSNotification *)notification {
     NSString *ID = notification.userInfo[@"newsID"];
-    NSLog(@"%@",ID);
+
     [self LoadTopNews:self.data andID:ID];
 }
 
@@ -110,6 +116,7 @@
     self.tableView = [[UITableView alloc] initWithFrame:[UIScreen mainScreen].bounds style:UITableViewStyleGrouped];
     self.tableView.delegate = self;
     self.tableView.dataSource = self;
+    self.tableView.bounces = YES;
     self.tableView.sectionFooterHeight = 0;
     self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
     [self.tableView registerClass:[ScrollTableViewCell class] forCellReuseIdentifier:@"ScrollCell"];
@@ -153,19 +160,15 @@
     if (self.isLoad) return;
     self.isLoad = YES;
     [self.loadingIndicator startAnimating];
-    NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
-    [dateFormatter setDateFormat:@"yyyyMMdd"];
-    NSDate *current = [dateFormatter dateFromString:self.currentDate];
-    NSDate *previousDate = [current dateByAddingTimeInterval:-86400];
-    
-    [[NetworkManager sharedManager] fetchDataNews:self.currentDate completion:^(NSArray<Story *> * _Nonnull news, NSError * _Nonnull error) {
+    NSString *date = [[NewsDataManager sharedManager] fetchDate];
+    [[NetworkManager sharedManager] fetchDataNews:date completion:^(NSArray<Story *> * _Nonnull news, NSError * _Nonnull error) {
             if (error) {
                 NSLog(@"无法加载更多数据: %@", error);
                 self.isLoad = NO;
             } else {
-                [self.rataData addObject:news];
+
+                [[NewsDataManager sharedManager] addNews:news];
                 [self.tableView reloadData];
-                self.currentDate = [dateFormatter stringFromDate:previousDate];
                 [self.loadingIndicator stopAnimating];
                 self.isLoad = NO;
             }
@@ -179,12 +182,8 @@
         } else {
             self.data = [NSMutableArray array];
             self.data = [NSMutableArray arrayWithArray:response.top_stories];
-            NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
-            [dateFormatter setDateFormat:@"yyyyMMdd"];
-            self.currentDate = [dateFormatter stringFromDate:[NSDate date]];
 
-            self.rataData = [NSMutableArray array];
-            [self.rataData addObject:response.stories];
+            [[NewsDataManager sharedManager] addNews:response.stories];
             [self.tableView reloadData];
         }
     }];
@@ -222,7 +221,6 @@
             if (!self.displayVC){
                 self.displayVC = [[DisplayViewController alloc] init];
             }
-            self.displayVC.data = [self.rataData mutableCopy];
             self.displayVC.section = section;
             self.displayVC.index = row;
             [self.displayVC countTotal];
@@ -245,8 +243,8 @@
         } else {
 
             self.data = [NSMutableArray arrayWithArray:response.top_stories];
-            self.rataData = [NSMutableArray array];
-            [self.rataData addObject:response.stories];
+            [[NewsDataManager sharedManager] clearNews];
+            [[NewsDataManager sharedManager] addNews:response.stories];
 
             [self.tableView reloadData];
             
@@ -264,7 +262,7 @@
         return cell;
     } else {
         NewsTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"NewsCell" forIndexPath:indexPath];
-        NSArray *stories = self.rataData[indexPath.section - 1];
+        NSArray *stories = [NewsDataManager sharedManager].allNews[indexPath.section - 1];
 
         [cell configureWithStory:stories[indexPath.row]];
 
@@ -274,14 +272,12 @@
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return self.rataData.count + 1;
+    return [NewsDataManager sharedManager].allNews.count + 1;
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
-    Story *story = self.rataData[indexPath.section - 1][indexPath.row];
-    
-    
     if(indexPath.section != 0) {
+        Story *story = [NewsDataManager sharedManager].allNews[indexPath.section - 1][indexPath.row];
         [self LoadDetailNews:story.id andSection:indexPath.section - 1 andRow:indexPath.row];
     }
 }
@@ -290,7 +286,7 @@
     if (section == 0) {
         return 1;
     } else {
-        return [self.rataData[section - 1] count];
+        return [[NewsDataManager sharedManager].allNews[section - 1] count];
     }
 }
 

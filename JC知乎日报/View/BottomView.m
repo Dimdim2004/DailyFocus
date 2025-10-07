@@ -23,7 +23,6 @@
 
 -(void)setInfo:(extraInfo *)info {
     _info = info;
-    NSLog(@"%ld",info.popularity);
     [self.like setTitle:[NSString stringWithFormat:@"%ld",info.popularity] forState:UIControlStateNormal];
     [self.like setSelected:info.isLiked];
     [self.star setSelected:info.isFavorited];

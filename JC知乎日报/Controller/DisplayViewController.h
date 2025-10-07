@@ -12,7 +12,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface DisplayViewController : UIViewController
 @property (assign, nonatomic) NSInteger section;
 @property (assign, nonatomic) NSInteger index;
-@property (strong, nonatomic) NSMutableArray *data;
+
 
 - (void)countTotal;
 @end
